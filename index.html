@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California DRE MLO Exam Prep</title>
+<style>
+:root{
+  --bg:#0f1729; --panel:#182236; --panel2:#1f2c45; --ink:#e8eef7; --muted:#9db0cc;
+  --brand:#3b82f6; --brand2:#2563eb; --good:#22c55e; --good-bg:#0e2a1a; --bad:#ef4444; --bad-bg:#2a1010;
+  --warn:#f59e0b; --line:#2a3a58; --chip:#243450; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:linear-gradient(180deg,#0b1220,#0f1729 40%);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+a{color:var(--brand)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 80px}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#3b82f6,#22c55e);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff;box-shadow:var(--shadow)}
+h1{font-size:22px;margin:0}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:10px;
+  cursor:pointer;font-size:14px;font-weight:600;transition:.15s}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--brand2);border-color:var(--brand);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.view{display:none}
+.view.active{display:block}
+h2{margin:0 0 4px;font-size:18px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat .n{font-size:26px;font-weight:800}
+.stat .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.btn{background:var(--brand2);border:1px solid var(--brand);color:#fff;padding:11px 18px;border-radius:11px;
+  font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--brand)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--brand)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+label.field{display:block;font-size:13px;color:var(--muted);margin:0 0 6px;font-weight:600}
+select,input[type=number]{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;font-size:14px;width:100%}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;background:transparent;border:0;color:var(--muted);padding:9px;font-size:13px;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--brand2);color:#fff}
+.progress{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:4px 0 0}
+.progress > i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#22c55e);width:0;transition:.3s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.chip{background:var(--chip);border:1px solid var(--line);color:var(--muted);font-size:12px;padding:4px 10px;border-radius:99px;font-weight:600}
+.qtext{font-size:17px;font-weight:600;margin:6px 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+  padding:13px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+.opt:hover{border-color:var(--brand)}
+.opt .k{width:26px;height:26px;flex:none;border-radius:7px;background:var(--chip);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:13px}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.correct .k{background:var(--good);color:#052012}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.wrong .k{background:var(--bad);color:#2a0606}
+.opt.disabled{cursor:default}
+.explain{border-radius:12px;padding:14px;margin:6px 0 0;font-size:14px;border:1px solid var(--line);background:var(--panel2)}
+.explain.good{background:var(--good-bg);border-color:var(--good)}
+.explain.bad{background:var(--bad-bg);border-color:var(--bad)}
+.explain h4{margin:0 0 6px;font-size:14px}
+.explain .why{color:var(--muted);margin-top:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.hidden{display:none!important}
+.flash{perspective:1200px;margin-bottom:14px}
+.flash-inner{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:180px;cursor:pointer}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--panel2);border:1px solid var(--line);
+  border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.flash-face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#132a20,#182236)}
+.flash .term{font-size:20px;font-weight:800}
+.flash .cat{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.flash .def{font-size:15px}
+.tip{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:13px 15px;margin-bottom:12px}
+.tip h4{margin:0 0 5px;font-size:15px}
+.tip p{margin:0;color:var(--muted);font-size:14px}
+.result-big{text-align:center;padding:10px 0}
+.result-big .score{font-size:56px;font-weight:900;line-height:1}
+.result-big .pass{font-size:16px;font-weight:700;margin-top:6px}
+.pass.yes{color:var(--good)} .pass.no{color:var(--bad)}
+.bars{margin-top:14px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.bar-row .nm{width:150px;color:var(--muted);flex:none}
+.bar-track{flex:1;height:10px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.bar-track > i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#22c55e)}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+.toprow{display:flex;gap:16px;flex-wrap:wrap}
+.toprow .stat{flex:1;min-width:120px}
+@media(max-width:560px){.result-big .score{font-size:44px}.bar-row .nm{width:110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">CA</div>
+    <div>
+      <h1>California DRE&nbsp;MLO Exam Prep</h1>
+      <p class="sub">Mortgage Loan Originator &middot; SAFE-style practice, flashcards & mock tests</p>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-view="home">Dashboard</button>
+    <button class="tab" data-view="quiz">Mock Test</button>
+    <button class="tab" data-view="flash">Flashcards</button>
+    <button class="tab" data-view="tips">Tips &amp; Tricks</button>
+  </div>
+
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="card">
+      <h2>Your scoreboard</h2>
+      <p class="lead">Live stats across every question you answer this session.</p>
+      <div class="toprow">
+        <div class="stat"><div class="n" id="sb-answered">0</div><div class="l">Answered</div></div>
+        <div class="stat"><div class="n" id="sb-correct">0</div><div class="l">Correct</div></div>
+        <div class="stat"><div class="n" id="sb-acc">0%</div><div class="l">Accuracy</div></div>
+        <div class="stat"><div class="n" id="sb-tests">0</div><div class="l">Tests done</div></div>
+        <div class="stat"><div class="n" id="sb-best">—</div><div class="l">Best test</div></div>
+        <div class="stat"><div class="n" id="sb-streak">0</div><div class="l">Streak</div></div>
+      </div>
+      <div class="bars" id="sb-bars"></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn ghost sm" id="reset-stats">Reset stats</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Start a mock test</h2>
+      <p class="lead">Unlimited randomized tests — questions and answer order are shuffled every run.</p>
+      <div class="grid">
+        <div>
+          <label class="field">Number of questions</label>
+          <select id="cfg-count">
+            <option value="10">10 — quick drill</option>
+            <option value="25" selected>25 — standard</option>
+            <option value="50">50 — half exam</option>
+            <option value="100">100 — full length</option>
+          </select>
+        </div>
+        <div>
+          <label class="field">Topic</label>
+          <select id="cfg-topic"><option value="all">All topics</option></select>
+        </div>
+        <div>
+          <label class="field">Show explanations for</label>
+          <div class="seg" id="cfg-explain">
+            <button data-v="both" class="on">Both</button>
+            <button data-v="wrong">Wrong only</button>
+            <button data-v="right">Right only</button>
+          </div>
+        </div>
+        <div>
+          <label class="field">Feedback timing</label>
+          <div class="seg" id="cfg-timing">
+            <button data-v="instant" class="on">Instant</button>
+            <button data-v="end">At end</button>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="start-quiz">Start test</button>
+        <span class="chip" id="bank-count">— questions in bank</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="view-quiz">
+    <div class="card" id="quiz-card">
+      <div class="qmeta">
+        <span class="chip" id="q-index">Q 1</span>
+        <span class="chip" id="q-topic">Topic</span>
+        <span class="chip" id="q-live">Score 0 / 0</span>
+      </div>
+      <div class="progress"><i id="q-progress"></i></div>
+      <div class="qtext" id="q-text"></div>
+      <div id="q-options"></div>
+      <div id="q-explain"></div>
+      <div class="nav">
+        <button class="btn ghost sm" id="q-quit">Quit</button>
+        <button class="btn" id="q-next" disabled>Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="view" id="view-result">
+    <div class="card">
+      <div class="result-big">
+        <div class="score" id="r-score">0%</div>
+        <div class="pass" id="r-pass"></div>
+        <p class="muted" id="r-line"></p>
+      </div>
+      <div class="bars" id="r-bars"></div>
+      <div class="row" style="margin-top:18px;justify-content:center">
+        <button class="btn" id="r-again">New test</button>
+        <button class="btn ghost" id="r-review">Review answers</button>
+        <button class="btn ghost" id="r-home">Dashboard</button>
+      </div>
+    </div>
+    <div id="r-review-list"></div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section class="view" id="view-flash">
+    <div class="card">
+      <h2>Concept → Definition</h2>
+      <p class="lead">Last-minute rapid review. Tap the card to flip. Shuffle to test recall.</p>
+      <div class="row" style="margin-bottom:14px">
+        <div style="flex:1;min-width:180px">
+          <label class="field">Filter by topic</label>
+          <select id="flash-topic"><option value="all">All topics</option></select>
+        </div>
+      </div>
+      <div class="flash" id="flash-card">
+        <div class="flash-inner">
+          <div class="flash-face front">
+            <div class="cat" id="flash-cat"></div>
+            <div class="term" id="flash-term"></div>
+            <div class="muted small" style="margin-top:10px">Tap to reveal definition</div>
+          </div>
+          <div class="flash-face back">
+            <div class="cat">Definition</div>
+            <div class="def" id="flash-def"></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav">
+        <button class="btn ghost sm" id="flash-prev">← Prev</button>
+        <span class="chip" id="flash-idx">1 / 1</span>
+        <button class="btn ghost sm" id="flash-shuffle">Shuffle</button>
+        <button class="btn sm" id="flash-next">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="view" id="view-tips">
+    <div class="card">
+      <h2>Tips &amp; Tricks</h2>
+      <p class="lead">Test-day strategy and high-yield memory hooks for the DRE/SAFE MLO exam.</p>
+      <div id="tips-list"></div>
+    </div>
+  </section>
+
+  <footer>
+    Educational practice tool — not affiliated with the CA DRE, NMLS, or Anthropic. Verify current law before relying on any answer.
+  </footer>
+</div>
+
+<script>
+/* ============ QUESTION BANK ============ */
+const QUESTIONS = [
+/* ---- SAFE Act & Licensing ---- */
+{topic:"SAFE Act & Licensing",q:"The federal SAFE Act was primarily enacted to accomplish which of the following?",options:["Cap the interest rate lenders may charge","Set minimum standards for licensing and registration of mortgage loan originators","Require all mortgages to be federally insured","Eliminate the secondary mortgage market"],answer:1,explain:"The Secure and Fair Enforcement for Mortgage Licensing Act (SAFE Act, 2008) created a national framework of minimum standards for MLO licensing/registration and established the NMLS.",whyWrong:{"Cap the interest rate lenders may charge":"The SAFE Act does not set usury or rate caps; that is handled by other laws.","Require all mortgages to be federally insured":"It governs licensing, not insurance of loans.","Eliminate the secondary mortgage market":"It has nothing to do with abolishing the secondary market."}},
+{topic:"SAFE Act & Licensing",q:"NMLS stands for which of the following?",options:["National Mortgage Lending Standard","Nationwide Multistate Licensing System","National Mortgage Loan Service","Nationwide Mortgage Legal Service"],answer:1,explain:"NMLS is the Nationwide Multistate Licensing System & Registry — the system of record for MLO licensing across states.",whyWrong:{"National Mortgage Lending Standard":"Not the correct expansion of the acronym.","National Mortgage Loan Service":"Incorrect; NMLS is a licensing registry, not a loan servicer.","Nationwide Mortgage Legal Service":"Incorrect expansion."}},
+{topic:"SAFE Act & Licensing",q:"To obtain an MLO license endorsement, the SAFE Act requires a minimum of how many hours of NMLS-approved pre-licensing education?",options:["8 hours","12 hours","20 hours","40 hours"],answer:2,explain:"The SAFE Act requires at least 20 hours of NMLS-approved pre-licensing education, including 3 hours of federal law, 3 hours of ethics, and 2 hours of nontraditional mortgage lending.",whyWrong:{"8 hours":"8 hours is the annual continuing-education minimum, not pre-licensing.","12 hours":"Not a SAFE Act threshold.","40 hours":"Overstates the requirement."}},
+{topic:"SAFE Act & Licensing",q:"The required 20 hours of pre-licensing education must include 3 hours of federal law, 2 hours of nontraditional mortgage products, and how many hours of ethics?",options:["1 hour","2 hours","3 hours","4 hours"],answer:2,explain:"The mandated breakdown includes 3 hours of ethics (covering fraud, consumer protection, and fair lending issues).",whyWrong:{"1 hour":"Too few; ethics requires 3 hours.","2 hours":"2 hours is the nontraditional-products requirement, not ethics.","4 hours":"Overstates the ethics requirement."}},
+{topic:"SAFE Act & Licensing",q:"To pass the national component of the SAFE MLO test, an applicant must score at least:",options:["70%","75%","80%","90%"],answer:1,explain:"A minimum score of 75% is required to pass the SAFE MLO national test component.",whyWrong:{"70%":"Below the required passing score.","80%":"Higher than required.","90%":"Higher than required."}},
+{topic:"SAFE Act & Licensing",q:"Annually, a licensed MLO must complete at least how many hours of NMLS-approved continuing education?",options:["4 hours","8 hours","12 hours","20 hours"],answer:1,explain:"8 hours of CE are required annually: 3 hours federal law, 2 hours ethics, 2 hours nontraditional products, and 1 hour of electives.",whyWrong:{"4 hours":"Too few.","12 hours":"Overstates the annual CE requirement.","20 hours":"20 hours is pre-licensing education, not annual CE."}},
+{topic:"SAFE Act & Licensing",q:"An MLO may NOT take the same continuing-education course in the same or successive years. This rule is known as:",options:["The dual-employment rule","The successive-years rule","The net-branch rule","The sponsorship rule"],answer:1,explain:"The 'successive-years rule' prohibits taking the identical CE course two years in a row to ensure content stays current.",whyWrong:{"The dual-employment rule":"Relates to working for more than one employer, not CE.","The net-branch rule":"Concerns branch arrangements, not CE.","The sponsorship rule":"Concerns employer sponsorship of a license."}},
+{topic:"SAFE Act & Licensing",q:"Which background element will cause AUTOMATIC, permanent disqualification from MLO licensure?",options:["Any felony within the past 7 years","A felony conviction involving fraud, dishonesty, breach of trust, or money laundering at any time","A misdemeanor traffic offense","A single late credit-card payment"],answer:1,explain:"A conviction at ANY time for a felony involving fraud, dishonesty, breach of trust, or money laundering is a permanent bar. A felony of any type within the past 7 years is also disqualifying.",whyWrong:{"Any felony within the past 7 years":"This is disqualifying but not the permanent bar — the 7-year felonies are time-limited, fraud felonies are permanent.","A misdemeanor traffic offense":"Not disqualifying.","A single late credit-card payment":"Not a disqualifying event."}},
+{topic:"SAFE Act & Licensing",q:"An MLO's unique NMLS identifier must appear on which documents?",options:["Only the promissory note","Only internal lender files","Loan application forms and specified solicitation/advertising materials","Only the appraisal"],answer:2,explain:"The unique NMLS ID must be provided to consumers and appear on residential mortgage loan application forms and certain solicitations/advertisements.",whyWrong:{"Only the promissory note":"The requirement is broader than just the note.","Only internal lender files":"The purpose is consumer disclosure, not internal use.","Only the appraisal":"Appraisals are unrelated to the NMLS ID requirement."}},
+{topic:"SAFE Act & Licensing",q:"In California, an MLO who holds a real estate license and originates loans is licensed/endorsed through which agency?",options:["The Department of Financial Protection and Innovation (DFPI)","The Department of Real Estate (DRE)","The Federal Reserve","HUD"],answer:1,explain:"California MLOs can be regulated under the DRE (with a real estate license + MLO endorsement) or the DFPI (under the CRMLA/CFL). This app focuses on the DRE path.",whyWrong:{"The Department of Financial Protection and Innovation (DFPI)":"DFPI licenses MLOs under lending laws, but real-estate-licensee MLOs are endorsed via the DRE.","The Federal Reserve":"Does not license individual MLOs.","HUD":"Administers programs, not state MLO licensing."}},
+{topic:"SAFE Act & Licensing",q:"A 'registered' MLO (as opposed to a 'licensed' MLO) typically works for:",options:["An independent mortgage broker","A depository institution (bank/credit union) regulated by a federal banking agency","A private hard-money lender","A real estate brokerage"],answer:1,explain:"MLOs employed by federally regulated depository institutions are REGISTERED in NMLS (no state test/education), while those at non-depository companies must be LICENSED.",whyWrong:{"An independent mortgage broker":"Broker MLOs must be licensed, not merely registered.","A private hard-money lender":"Generally requires licensing.","A real estate brokerage":"Requires DRE licensing/endorsement, not federal registration."}},
+{topic:"SAFE Act & Licensing",q:"A pre-licensing applicant must authorize NMLS to obtain which of the following?",options:["A credit report and criminal background check (fingerprints)","Only a high-school transcript","A physical exam","A property appraisal"],answer:0,explain:"Applicants must submit fingerprints for an FBI criminal background check and authorize a credit report to assess financial responsibility and character.",whyWrong:{"Only a high-school transcript":"Not part of MLO vetting.","A physical exam":"Irrelevant to licensing.","A property appraisal":"Unrelated to the applicant's fitness."}},
+{topic:"SAFE Act & Licensing",q:"If an MLO fails the SAFE test, how long must they wait before the first three retakes, and after three consecutive failures?",options:["24 hours; then 30 days","30 days; then 6 months after 3 consecutive fails","1 year for all retakes","No waiting period"],answer:1,explain:"You must wait 30 days between each of the first three attempts; after three consecutive failures, you must wait six months.",whyWrong:{"24 hours; then 30 days":"Incorrect waiting periods.","1 year for all retakes":"Overstates the waiting period.","No waiting period":"There are mandatory waiting periods."}},
+{topic:"SAFE Act & Licensing",q:"'Financial responsibility' for MLO licensing means the applicant has shown:",options:["A minimum net worth of $1 million","No outstanding judgments, no tax liens, and a generally responsible credit history","Ownership of real property","A college degree in finance"],answer:1,explain:"Regulators assess financial responsibility through credit history, judgments, liens, and bankruptcies — demonstrating the applicant can be trusted to operate honestly.",whyWrong:{"A minimum net worth of $1 million":"No net-worth minimum applies to individual MLOs.","Ownership of real property":"Not required.","A college degree in finance":"Not required for licensure."}},
+{topic:"SAFE Act & Licensing",q:"An MLO license must be renewed:",options:["Every 6 months","Annually, generally between November 1 and December 31","Every 2 years","Only when changing employers"],answer:1,explain:"MLO licenses are renewed annually through NMLS during the renewal window (Nov 1 – Dec 31), contingent on completing CE.",whyWrong:{"Every 6 months":"Renewal is annual.","Every 2 years":"Renewal is annual, not biennial.","Only when changing employers":"Renewal is calendar-driven, independent of employment changes."}},
+/* ---- TILA / Reg Z ---- */
+{topic:"TILA / Reg Z",q:"The Truth in Lending Act (TILA) is implemented by which regulation?",options:["Regulation X","Regulation Z","Regulation B","Regulation C"],answer:1,explain:"TILA is implemented by Regulation Z. Its core purpose is meaningful disclosure of credit terms so consumers can compare costs.",whyWrong:{"Regulation X":"Reg X implements RESPA.","Regulation B":"Reg B implements ECOA.","Regulation C":"Reg C implements HMDA."}},
+{topic:"TILA / Reg Z",q:"The Annual Percentage Rate (APR) reflects:",options:["Only the note interest rate","The cost of credit expressed as a yearly rate, including certain finance charges and fees","The monthly payment amount","The loan's principal balance"],answer:1,explain:"APR expresses the total cost of credit (interest plus certain finance charges/fees) as an annualized percentage, enabling apples-to-apples comparison. It is usually higher than the note rate.",whyWrong:{"Only the note interest rate":"APR includes additional finance charges beyond the note rate.","The monthly payment amount":"That is the payment, not APR.","The loan's principal balance":"Principal is the amount borrowed, not a rate."}},
+{topic:"TILA / Reg Z",q:"Under TILA, the borrower's right of rescission applies to:",options:["A purchase-money loan on a primary residence","A refinance of a primary residence with a new lender / certain home-equity loans on a principal dwelling","A loan on an investment property","A commercial loan"],answer:1,explain:"The 3-day right of rescission applies to certain non-purchase transactions secured by the borrower's principal dwelling (e.g., refinances with a different lender, HELOCs). Purchase-money loans are NOT rescindable.",whyWrong:{"A purchase-money loan on a primary residence":"Purchase transactions are expressly excluded from rescission.","A loan on an investment property":"Rescission applies only to the principal dwelling.","A commercial loan":"Business/commercial credit is exempt from TILA rescission."}},
+{topic:"TILA / Reg Z",q:"The TILA right of rescission gives the borrower how long to cancel?",options:["Until midnight of the 3rd business day after closing","24 hours","7 business days","10 calendar days"],answer:0,explain:"The borrower may rescind until midnight of the third business day following consummation, delivery of the notice of right to rescind, or delivery of material disclosures — whichever is latest.",whyWrong:{"24 hours":"Too short.","7 business days":"That is the TRID early-disclosure waiting period, not rescission.","10 calendar days":"Not the rescission window."}},
+{topic:"TILA / Reg Z",q:"A loan is classified as a 'high-cost' mortgage under HOEPA primarily based on:",options:["The borrower's credit score alone","APR, points and fees, or prepayment penalty thresholds relative to benchmarks","The property's square footage","The loan term only"],answer:1,explain:"HOEPA (an amendment to TILA) triggers high-cost status when the APR, total points and fees, or prepayment-penalty terms exceed specified thresholds, adding protections and prohibitions.",whyWrong:{"The borrower's credit score alone":"Credit score is not the HOEPA trigger.","The property's square footage":"Irrelevant to HOEPA.","The loan term only":"Term alone does not trigger high-cost status."}},
+{topic:"TILA / Reg Z",q:"Which of these is generally a FINANCE CHARGE included in the APR calculation?",options:["Title insurance the borrower shops for","Loan origination fee / points paid to the lender","Recording fees paid to a government agency","Homeowner's hazard insurance premium"],answer:1,explain:"Origination fees and discount points are finance charges. Certain third-party fees the borrower can shop for, government recording fees, and hazard insurance are generally excluded.",whyWrong:{"Title insurance the borrower shops for":"Bona fide fees for services the borrower can shop are typically excluded.","Recording fees paid to a government agency":"Government recording charges are excluded from the finance charge.","Homeowner's hazard insurance premium":"Generally excluded if the borrower may choose the insurer."}},
+{topic:"TILA / Reg Z",q:"A mortgage advertisement that states a specific interest rate is a 'triggering term' that requires additional disclosures under Reg Z. Which of these is also a triggering term?",options:["'Low rates available'","The amount of any down payment (e.g., '10% down')","'Call us today'","'Serving California since 1995'"],answer:1,explain:"Under Reg Z, stating the down-payment amount, payment amount, number of payments, or finance charge triggers required additional disclosures (e.g., APR, terms). General phrases are not triggers.",whyWrong:{"'Low rates available'":"A general, non-specific claim is not a triggering term.","'Call us today'":"A call to action is not a triggering term.","'Serving California since 1995'":"Marketing history is not a triggering term."}},
+{topic:"TILA / Reg Z",q:"Under the ATR/QM rule (Reg Z), a lender must make a reasonable, good-faith determination that the borrower:",options:["Has a co-signer","Has the ability to repay the loan","Will refinance within 5 years","Owns other real estate"],answer:1,explain:"The Ability-to-Repay (ATR) rule requires lenders to verify and document that the borrower can repay, using factors like income, assets, debts, and DTI. A Qualified Mortgage (QM) provides a compliance safe harbor.",whyWrong:{"Has a co-signer":"Co-signers are not required by ATR.","Will refinance within 5 years":"ATR is about repaying the current loan, not future refinancing.","Owns other real estate":"Not an ATR requirement."}},
+{topic:"TILA / Reg Z",q:"A Qualified Mortgage (QM) generally may NOT include which feature?",options:["A fixed interest rate","Fully amortizing payments","Negative amortization, interest-only, or balloon features (with limited exceptions)","A 30-year term"],answer:2,explain:"QMs prohibit risky features like negative amortization, interest-only periods, balloon payments (with narrow small-creditor exceptions), and terms over 30 years, and cap points and fees.",whyWrong:{"A fixed interest rate":"Fixed rates are permitted in QMs.","Fully amortizing payments":"QMs require amortizing loans.","A 30-year term":"Terms up to 30 years are allowed."}},
+{topic:"TILA / Reg Z",q:"Under Reg Z's loan originator compensation rule, an MLO's compensation may NOT be based on:",options:["The number of loans originated","A fixed percentage of the loan amount","The terms of the loan (such as the interest rate)","An hourly wage"],answer:2,explain:"To prevent steering, LO compensation cannot vary based on a loan's terms or conditions (e.g., paying more for a higher rate). It may be based on loan amount, volume, or a flat/hourly basis.",whyWrong:{"The number of loans originated":"Volume-based pay is permitted.","A fixed percentage of the loan amount":"Compensation based on loan amount is allowed.","An hourly wage":"Hourly pay is permitted."}},
+{topic:"TILA / Reg Z",q:"'Dual compensation' under Reg Z refers to the prohibition against an MLO:",options:["Being paid by both the consumer and another party (e.g., the creditor) on the same transaction","Working two jobs","Earning bonuses","Charging an application fee"],answer:0,explain:"An MLO generally cannot receive compensation from both the consumer and the creditor/another party on the same transaction — it must be one or the other.",whyWrong:{"Working two jobs":"Not what dual compensation means.","Earning bonuses":"Bonuses are addressed separately from the dual-comp rule.","Charging an application fee":"An application fee alone is not dual compensation."}},
+{topic:"TILA / Reg Z",q:"For most closed-end mortgages, Reg Z requires the APR on the disclosure to be considered accurate if it is within what tolerance of the actual APR?",options:["1/8 of 1% for regular loans (1/4 of 1% for irregular loans)","Exactly 0%","1% for all loans","5% for all loans"],answer:0,explain:"The APR is considered accurate if within 1/8 of 1 percentage point (0.125%) for regular transactions, or 1/4 of 1% for irregular transactions.",whyWrong:{"Exactly 0%":"A small tolerance is permitted.","1% for all loans":"Tolerance is far tighter than 1%.","5% for all loans":"Far too large."}},
+{topic:"TILA / Reg Z",q:"A borrower prepays a loan in full. Under a loan with NO prepayment penalty, the borrower owes:",options:["A penalty equal to 6 months' interest","Only the remaining principal balance plus interest accrued to the payoff date","Two years of future interest","Nothing further"],answer:1,explain:"Without a prepayment penalty, the borrower simply pays the outstanding principal plus interest earned through the payoff date. QMs sharply limit when prepayment penalties are even allowed.",whyWrong:{"A penalty equal to 6 months' interest":"That would be a penalty; none applies here.","Two years of future interest":"Future unearned interest is not owed.","Nothing further":"Principal and accrued interest are still due."}},
+{topic:"TILA / Reg Z",q:"The purpose of TILA is best described as:",options:["Guaranteeing loan approval","Promoting the informed use of consumer credit through cost disclosure","Setting maximum interest rates","Insuring lenders against default"],answer:1,explain:"TILA's stated purpose is to promote the informed use of consumer credit by requiring clear disclosure of credit terms and costs so borrowers can compare offers.",whyWrong:{"Guaranteeing loan approval":"TILA does not guarantee approval.","Setting maximum interest rates":"TILA does not set rate caps.","Insuring lenders against default":"That is not TILA's function."}},
+/* ---- RESPA / Reg X ---- */
+{topic:"RESPA / Reg X",q:"RESPA is implemented by Regulation X and primarily governs:",options:["Interest-rate caps","Settlement (closing) procedures and prohibitions on kickbacks/referral fees","Advertising triggering terms","Credit report accuracy"],answer:1,explain:"The Real Estate Settlement Procedures Act regulates the settlement process for federally related mortgages and prohibits kickbacks and unearned fees.",whyWrong:{"Interest-rate caps":"RESPA does not cap rates.","Advertising triggering terms":"That is Reg Z (TILA).","Credit report accuracy":"That is the FCRA."}},
+{topic:"RESPA / Reg X",q:"Section 8 of RESPA prohibits:",options:["Charging any origination fee","Giving or accepting kickbacks or referral fees for the referral of settlement service business","Requiring title insurance","Collecting an escrow reserve"],answer:1,explain:"RESPA Section 8 bars kickbacks, referral fees, and unearned fee-splitting for settlement services. Payment must be for services actually performed.",whyWrong:{"Charging any origination fee":"Legitimate fees for services are allowed.","Requiring title insurance":"Title insurance can be required; RESPA just forbids kickbacks.","Collecting an escrow reserve":"Escrows are permitted within RESPA limits."}},
+{topic:"RESPA / Reg X",q:"A 'kickback' under RESPA would include which situation?",options:["A lender pays a real estate agent $200 for each borrower the agent refers","A title company charges its published fee for a title search","An appraiser is paid for completing an appraisal","A lender pays its own loan officer a salary"],answer:0,explain:"Paying a fee purely for referrals — with no service rendered — is a classic prohibited kickback under RESPA Section 8.",whyWrong:{"A title company charges its published fee for a title search":"Payment for actual services is permitted.","An appraiser is paid for completing an appraisal":"Compensation for work performed is legitimate.","A lender pays its own loan officer a salary":"Employee compensation is not a referral kickback."}},
+{topic:"RESPA / Reg X",q:"Under RESPA, a borrower generally must receive a Special Information Booklet and (under TRID) a Loan Estimate within how many business days of application?",options:["1 business day","3 business days","7 business days","10 business days"],answer:1,explain:"The lender must deliver or mail the Loan Estimate within 3 business days after receiving a complete application.",whyWrong:{"1 business day":"Too short.","7 business days":"7 business days is the waiting period before consummation, not the delivery deadline.","10 business days":"Not the RESPA/TRID delivery timeframe."}},
+{topic:"RESPA / Reg X",q:"RESPA limits the amount a lender may require a borrower to keep in an escrow (impound) account cushion to a maximum of:",options:["1 month of escrow payments","2 months of escrow payments","6 months of escrow payments","12 months of escrow payments"],answer:1,explain:"RESPA caps the escrow cushion at no more than 1/6 of the annual escrow disbursements — roughly two months of payments.",whyWrong:{"1 month of escrow payments":"The permitted cushion can be up to two months.","6 months of escrow payments":"Exceeds the RESPA cushion limit.","12 months of escrow payments":"Far exceeds the limit."}},
+{topic:"RESPA / Reg X",q:"An Affiliated Business Arrangement (AfBA) disclosure is required under RESPA when:",options:["A lender refers a borrower to a settlement provider in which the lender has an ownership interest","A borrower is denied a loan","A loan is sold on the secondary market","A borrower requests a payoff statement"],answer:0,explain:"When a settlement service provider refers business to an affiliated company (common ownership), RESPA requires an AfBA disclosure of the relationship and that use of the affiliate is generally not required.",whyWrong:{"A borrower is denied a loan":"Denial triggers ECOA/adverse-action notices, not an AfBA disclosure.","A loan is sold on the secondary market":"Triggers a servicing transfer notice, not AfBA.","A borrower requests a payoff statement":"Unrelated to AfBA."}},
+{topic:"RESPA / Reg X",q:"RESPA applies to 'federally related mortgage loans,' which generally includes:",options:["Most purchase and refinance loans secured by 1–4 family residential property","Only commercial loans","Only VA loans","Only loans over $1 million"],answer:0,explain:"RESPA covers most loans secured by a first or subordinate lien on 1–4 family residential real estate made by federally regulated or insured lenders.",whyWrong:{"Only commercial loans":"Business-purpose loans are generally exempt.","Only VA loans":"Coverage is far broader than VA loans.","Only loans over $1 million":"There is no such dollar floor."}},
+{topic:"RESPA / Reg X",q:"When loan servicing is transferred to a new servicer, RESPA requires the borrower generally be notified:",options:["Never","At least 15 days before the effective transfer date (by the transferor)","Only after 90 days","Only if the borrower asks"],answer:1,explain:"The transferring servicer must notify the borrower at least 15 days before the effective date; the new servicer must notify within 15 days after. A 60-day grace period protects borrowers from late fees during transfer.",whyWrong:{"Never":"Notice is mandatory.","Only after 90 days":"Notice must precede or promptly follow the transfer.","Only if the borrower asks":"Notice is required regardless of a request."}},
+{topic:"RESPA / Reg X",q:"Under RESPA, a borrower who sends a valid 'qualified written request' about servicing errors is entitled to:",options:["Automatic loan forgiveness","An acknowledgment and response from the servicer within required timeframes","A new interest rate","Immediate payoff"],answer:1,explain:"Servicers must acknowledge a qualified written request (or notice of error) and investigate/respond within RESPA's mandated timeframes.",whyWrong:{"Automatic loan forgiveness":"RESPA does not forgive debt.","A new interest rate":"Not a RESPA remedy.","Immediate payoff":"Not required by a QWR."}},
+{topic:"RESPA / Reg X",q:"Which fee-splitting arrangement is PERMITTED under RESPA?",options:["Splitting a fee where each party performed actual, compensable services","Paying a referral fee to a party who did no work","Marking up a third-party charge with no added service","Paying a 'thing of value' for a referral"],answer:0,explain:"RESPA permits payment for services actually performed; it prohibits splits or markups where no service is rendered.",whyWrong:{"Paying a referral fee to a party who did no work":"Prohibited unearned fee.","Marking up a third-party charge with no added service":"Prohibited markup.","Paying a 'thing of value' for a referral":"A thing of value for a referral is a prohibited kickback."}},
+/* ---- TRID Disclosures ---- */
+{topic:"TRID Disclosures",q:"TRID combined disclosures from TILA and RESPA into which two forms?",options:["GFE and HUD-1","Loan Estimate and Closing Disclosure","Truth-in-Lending and Good Faith Estimate","1003 and 1008"],answer:1,explain:"The TILA-RESPA Integrated Disclosure (TRID) rule replaced the GFE and initial TIL with the Loan Estimate, and the HUD-1 and final TIL with the Closing Disclosure.",whyWrong:{"GFE and HUD-1":"These are the OLD forms TRID replaced.","Truth-in-Lending and Good Faith Estimate":"These are the pre-TRID disclosures.","1003 and 1008":"Those are the application and underwriting transmittal forms."}},
+{topic:"TRID Disclosures",q:"The Closing Disclosure must be received by the borrower at least how many business days before consummation?",options:["1 business day","3 business days","7 business days","10 business days"],answer:1,explain:"The borrower must receive the Closing Disclosure at least 3 business days before consummation, giving time to review final terms.",whyWrong:{"1 business day":"Too short.","7 business days":"7 business days is the wait after the initial Loan Estimate, not the CD rule.","10 business days":"Not the TRID CD timeframe."}},
+{topic:"TRID Disclosures",q:"Under TRID, an 'application' that triggers the Loan Estimate is complete when the lender has received which six pieces of information?",options:["Name, income, SSN, property address, estimated property value, and loan amount sought","Only the borrower's name","Name and appraisal","Only the loan amount"],answer:0,explain:"The six items are: borrower name, income, Social Security number, property address, estimated property value, and loan amount. Receipt of all six is an 'application.'",whyWrong:{"Only the borrower's name":"Insufficient to constitute an application.","Name and appraisal":"An appraisal is not one of the six items.","Only the loan amount":"Insufficient by itself."}},
+{topic:"TRID Disclosures",q:"Which category of charges has ZERO tolerance for increase between the Loan Estimate and Closing Disclosure?",options:["Lender/broker origination charges and fees paid to an affiliate the borrower cannot shop for","Prepaid interest","Property insurance premiums","Services the borrower shopped for using their own provider"],answer:0,explain:"Zero-tolerance items include the lender's/broker's own charges and fees for services the borrower cannot shop for (and transfer taxes). These cannot increase at closing.",whyWrong:{"Prepaid interest":"Prepaids/escrows fall in the 'no tolerance limit' bucket.","Property insurance premiums":"These have no percentage cap (unlimited tolerance).","Services the borrower shopped for using their own provider":"If the borrower chose a provider off the lender's list, changes fall outside the 10% cap."}},
+{topic:"TRID Disclosures",q:"Certain third-party services the borrower CAN shop for (using a lender-provided list) are subject to what tolerance?",options:["Zero tolerance","10% aggregate tolerance","No limit","25% tolerance"],answer:1,explain:"Recording fees and services the borrower can shop for (chosen from the lender's written list) are grouped under a 10% cumulative tolerance.",whyWrong:{"Zero tolerance":"Zero tolerance applies to the lender's own fees, not shoppable services from the list.","No limit":"The unlimited category is for items like prepaids and hazard insurance.","25% tolerance":"Not a TRID tolerance category."}},
+{topic:"TRID Disclosures",q:"A 'changed circumstance' under TRID may allow a lender to issue a revised Loan Estimate. Which is a valid changed circumstance?",options:["The borrower's income was lower than stated, affecting eligibility","The lender simply wants to earn more","The market rate did not move","A clerical typo by the lender in its favor"],answer:0,explain:"Valid changed circumstances include new/changed information (e.g., income differs from what was represented), borrower-requested changes, or events beyond anyone's control — permitting a revised LE and reset tolerances.",whyWrong:{"The lender simply wants to earn more":"Not a valid changed circumstance.","The market rate did not move":"No change means no basis to revise.","A clerical typo by the lender in its favor":"Lender errors do not justify shifting cost to the borrower."}},
+{topic:"TRID Disclosures",q:"After the initial Loan Estimate is delivered, the borrower must be given at least how long before the loan can be consummated?",options:["24 hours","7 business days","3 business days","30 days"],answer:1,explain:"Consummation may not occur until at least 7 business days after the initial Loan Estimate is delivered or mailed.",whyWrong:{"24 hours":"Too short.","3 business days":"3 business days is the Closing Disclosure receipt rule, not the initial LE waiting period.","30 days":"Not required by TRID."}},
+{topic:"TRID Disclosures",q:"Which change after a borrower receives the Closing Disclosure triggers a NEW 3-business-day waiting period?",options:["A change to the APR beyond tolerance, a change in loan product, or the addition of a prepayment penalty","A typo in the borrower's middle initial","A $5 decrease in a recording fee","Updating the closing agent's phone number"],answer:0,explain:"Three changes reset the 3-day clock: an APR that becomes inaccurate (increase beyond tolerance), a change in loan product, or adding a prepayment penalty. Most other changes do not.",whyWrong:{"A typo in the borrower's middle initial":"A minor clerical fix does not reset the clock.","A $5 decrease in a recording fee":"A small decrease does not trigger a new waiting period.","Updating the closing agent's phone number":"Administrative updates do not reset the clock."}},
+/* ---- ECOA & Fair Lending ---- */
+{topic:"ECOA & Fair Lending",q:"The Equal Credit Opportunity Act (ECOA), implemented by Regulation B, prohibits discrimination in credit based on all EXCEPT:",options:["Race, color, religion, national origin","Sex, marital status, age","Receipt of public assistance income","The applicant's credit score"],answer:3,explain:"ECOA's protected bases are race, color, religion, national origin, sex, marital status, age, and receipt of public assistance (plus exercising rights under consumer credit laws). Credit score is a legitimate underwriting factor, not a protected basis.",whyWrong:{"Race, color, religion, national origin":"These are protected bases.","Sex, marital status, age":"These are protected bases.","Receipt of public assistance income":"This is a protected basis."}},
+{topic:"ECOA & Fair Lending",q:"Under ECOA, when a lender takes adverse action on an application, it must provide the applicant:",options:["Nothing","A notice of adverse action stating the reasons (or how to request them) within required timeframes","A new loan offer","A refund of all fees"],answer:1,explain:"ECOA/Reg B requires an adverse action notice — generally within 30 days — disclosing the specific reasons for denial or the right to obtain them, plus FCRA-related notices if a credit report was used.",whyWrong:{"Nothing":"A notice is mandatory.","A new loan offer":"No obligation to make another offer.","A refund of all fees":"Not required by ECOA."}},
+{topic:"ECOA & Fair Lending",q:"'Redlining' refers to the illegal practice of:",options:["Denying or pricing credit unfavorably based on the geographic area (often correlated with race) rather than the applicant's qualifications","Highlighting errors on a loan application in red","Charging discount points","Underwriting based on debt-to-income ratio"],answer:0,explain:"Redlining is denying or restricting credit in specific neighborhoods — historically outlined in red — a form of illegal discrimination under ECOA and the Fair Housing Act.",whyWrong:{"Highlighting errors on a loan application in red":"Not the meaning of redlining.","Charging discount points":"A legitimate pricing practice.","Underwriting based on debt-to-income ratio":"DTI is a legitimate factor."}},
+{topic:"ECOA & Fair Lending",q:"Under Reg B, a lender generally may NOT ask about which of the following on a mortgage application?",options:["The applicant's income","The applicant's monthly debts","The applicant's plans to have children or childbearing intentions","The applicant's employment history"],answer:2,explain:"Inquiries about childbearing intentions or plans are prohibited because they could be used to discriminate on the basis of sex. Income, debts, and employment are legitimate.",whyWrong:{"The applicant's income":"A legitimate underwriting inquiry.","The applicant's monthly debts":"Necessary to assess DTI.","The applicant's employment history":"Legitimate and relevant."}},
+{topic:"ECOA & Fair Lending",q:"The Fair Housing Act adds which protected classes beyond ECOA's list?",options:["Disability (handicap) and familial status","Credit score and income","Employment type","Loan-to-value ratio"],answer:0,explain:"The Fair Housing Act prohibits discrimination in housing based on race, color, religion, national origin, sex, disability, and familial status (children under 18/pregnancy).",whyWrong:{"Credit score and income":"Not protected classes.","Employment type":"Not a protected class.","Loan-to-value ratio":"A loan metric, not a protected class."}},
+{topic:"ECOA & Fair Lending",q:"'Steering' in fair lending refers to:",options:["Guiding borrowers toward (or away from) particular loans or neighborhoods based on a prohibited factor rather than their interest","Recommending a fixed rate over an ARM based on the borrower's goals","Directing a borrower to a title company","Advising a borrower to improve their credit"],answer:0,explain:"Illegal steering channels applicants toward or away from certain loan products or areas based on a protected characteristic instead of legitimate criteria.",whyWrong:{"Recommending a fixed rate over an ARM based on the borrower's goals":"Legitimate, needs-based advice is not steering.","Directing a borrower to a title company":"A referral is not steering (subject to RESPA).","Advising a borrower to improve their credit":"Sound, legitimate guidance."}},
+{topic:"ECOA & Fair Lending",q:"HMDA (Reg C) requires many lenders to collect and report data on:",options:["Home mortgage applications, originations, and denials to detect discriminatory patterns","Employee salaries","Property tax assessments","Real estate commissions"],answer:0,explain:"The Home Mortgage Disclosure Act requires reporting of mortgage application and loan data (including certain demographic information) so regulators can identify possible discrimination and community credit needs.",whyWrong:{"Employee salaries":"Not covered by HMDA.","Property tax assessments":"Not HMDA data.","Real estate commissions":"Not reported under HMDA."}},
+{topic:"ECOA & Fair Lending",q:"Under ECOA, if spouses apply jointly, a creditor:",options:["May require the wife to have her father co-sign","May consider the reliable income of both applicants but cannot discount income because of sex or marital status","Must ignore one spouse's income","May ask which spouse earns more to deny the lower earner"],answer:1,explain:"Creditors must consider all reliable income and cannot discount or refuse to consider income based on sex or marital status. Requiring an unnecessary co-signer based on marital status is prohibited.",whyWrong:{"May require the wife to have her father co-sign":"Requiring a co-signer based on marital status/sex is prohibited.","Must ignore one spouse's income":"Reliable income must be considered.","May ask which spouse earns more to deny the lower earner":"Using such information to discriminate is prohibited."}},
+/* ---- Mortgage Products ---- */
+{topic:"Mortgage Products",q:"In a fully amortizing fixed-rate mortgage, over the life of the loan:",options:["The payment changes each month","Each payment is equal and the loan is paid in full by the final payment","Only interest is paid","The balance grows over time"],answer:1,explain:"A fully amortizing fixed-rate loan has level payments; early payments are mostly interest and later ones mostly principal, retiring the debt exactly at maturity.",whyWrong:{"The payment changes each month":"Fixed-rate payments of principal and interest stay level.","Only interest is paid":"That describes an interest-only loan.","The balance grows over time":"That describes negative amortization."}},
+{topic:"Mortgage Products",q:"In an adjustable-rate mortgage (ARM), the interest rate equals:",options:["Index + margin (subject to caps)","Only the margin","A fixed rate for the full term","The APR minus points"],answer:0,explain:"An ARM's rate = an index (e.g., SOFR) plus a margin set by the lender, adjusting periodically subject to periodic and lifetime caps.",whyWrong:{"Only the margin":"The index is added to the margin.","A fixed rate for the full term":"That describes a fixed-rate loan.","The APR minus points":"Not how an ARM rate is computed."}},
+{topic:"Mortgage Products",q:"On a 5/1 ARM, the '5' and '1' mean:",options:["5% rate and 1 point","Fixed for the first 5 years, then adjusts every 1 year","5-year term with 1 payment","5 caps and 1 margin"],answer:1,explain:"A 5/1 ARM is fixed for five years, then adjusts annually thereafter based on the index plus margin.",whyWrong:{"5% rate and 1 point":"The numbers describe timing, not rate/points.","5-year term with 1 payment":"Incorrect; the term is typically 30 years.","5 caps and 1 margin":"Not the meaning of the hybrid notation."}},
+{topic:"Mortgage Products",q:"An ARM's 'margin' is:",options:["The variable index","The fixed number of percentage points added to the index by the lender","The lifetime cap","The initial teaser rate"],answer:1,explain:"The margin is the lender's fixed markup added to the movable index to set the fully indexed rate; it stays constant for the life of the loan.",whyWrong:{"The variable index":"The index moves; the margin is fixed.","The lifetime cap":"The cap limits rate changes, not the markup.","The initial teaser rate":"A teaser is a temporary discounted start rate."}},
+{topic:"Mortgage Products",q:"A negative amortization loan is characterized by:",options:["Payments so low that unpaid interest is added to the principal balance","Extra principal paid each month","A shortening term","No interest charged"],answer:0,explain:"When the payment is less than the interest due, the shortfall is added to principal, so the balance can grow — negative amortization. QMs prohibit this feature.",whyWrong:{"Extra principal paid each month":"That is accelerated payoff, the opposite.","A shortening term":"Neg-am typically extends risk, not shortens term.","No interest charged":"Interest still accrues — that's the cause."}},
+{topic:"Mortgage Products",q:"An FHA loan is:",options:["A loan directly funded by the federal government","A loan insured by the Federal Housing Administration, allowing low down payments","Available only to veterans","A loan with no mortgage insurance"],answer:1,explain:"FHA loans are made by approved lenders and INSURED by the FHA, enabling down payments as low as 3.5% but requiring mortgage insurance premiums (UFMIP + annual MIP).",whyWrong:{"A loan directly funded by the federal government":"FHA insures; private lenders fund.","Available only to veterans":"That describes VA loans.","A loan with no mortgage insurance":"FHA requires MIP."}},
+{topic:"Mortgage Products",q:"A VA loan's key benefit for eligible veterans is:",options:["No mortgage insurance and often no down payment, backed by a VA guaranty","A guaranteed 2% interest rate","No credit check","Automatic approval"],answer:0,explain:"VA loans are guaranteed by the Department of Veterans Affairs, typically requiring no down payment and no monthly mortgage insurance (a funding fee may apply).",whyWrong:{"A guaranteed 2% interest rate":"Rates are market-based, not fixed by the VA.","No credit check":"Underwriting still applies.","Automatic approval":"Borrowers must still qualify."}},
+{topic:"Mortgage Products",q:"Private Mortgage Insurance (PMI) on a conventional loan is generally required when:",options:["The loan-to-value ratio exceeds 80% (down payment under 20%)","The borrower has excellent credit","The loan is a 15-year term","The property is a condo"],answer:0,explain:"Conventional loans with LTV above 80% typically require PMI to protect the lender; it can often be canceled once the LTV reaches 78–80%.",whyWrong:{"The borrower has excellent credit":"Credit alone doesn't remove the LTV-based PMI requirement.","The loan is a 15-year term":"Term does not determine PMI.","The property is a condo":"Property type is not the PMI trigger."}},
+{topic:"Mortgage Products",q:"Under the Homeowners Protection Act, PMI on many loans must be automatically terminated when the balance reaches what LTV, based on the original value?",options:["78% LTV","90% LTV","95% LTV","50% LTV"],answer:0,explain:"The HPA requires automatic PMI termination at 78% LTV (based on original amortization schedule) if the borrower is current; borrowers may request cancellation at 80%.",whyWrong:{"90% LTV":"PMI usually continues above 80%.","95% LTV":"PMI is still required at 95% LTV.","50% LTV":"Termination happens well before 50%."}},
+{topic:"Mortgage Products",q:"A conforming loan is one that:",options:["Meets Fannie Mae/Freddie Mac guidelines including loan-limit caps","Exceeds the conforming loan limit","Is always government-insured","Has no underwriting standards"],answer:0,explain:"Conforming loans meet GSE (Fannie/Freddie) underwriting standards and fall at or below the conforming loan limit, making them eligible for purchase on the secondary market.",whyWrong:{"Exceeds the conforming loan limit":"That describes a jumbo loan.","Is always government-insured":"Conforming loans are conventional, not government-insured.","Has no underwriting standards":"They follow strict GSE guidelines."}},
+{topic:"Mortgage Products",q:"A jumbo loan is best described as:",options:["A loan amount exceeding the conforming loan limit","Any FHA loan","A loan under $100,000","A construction loan"],answer:0,explain:"A jumbo (non-conforming) loan exceeds the conforming loan limits set for GSE purchase and typically carries stricter qualifying requirements.",whyWrong:{"Any FHA loan":"FHA loans are a separate category.","A loan under $100,000":"Jumbos are large, not small.","A construction loan":"A different product type."}},
+{topic:"Mortgage Products",q:"A Home Equity Conversion Mortgage (HECM) reverse mortgage is generally available to borrowers who are at least:",options:["Age 55","Age 62","Age 65","Age 70"],answer:1,explain:"The FHA-insured HECM reverse mortgage requires borrowers to be at least 62, letting older homeowners convert equity to cash without monthly mortgage payments.",whyWrong:{"Age 55":"Below the HECM minimum.","Age 65":"Older than the minimum requirement.","Age 70":"Not the minimum age."}},
+{topic:"Mortgage Products",q:"A 'balloon' mortgage features:",options:["Regular payments with a large lump-sum payment of remaining principal due at the end of the term","Payments that decrease each year","No final payment","Interest that never accrues"],answer:0,explain:"A balloon loan is amortized over a longer schedule (or interest-only) but the full remaining balance comes due as one large payment at a set date, often requiring refinance or sale.",whyWrong:{"Payments that decrease each year":"Balloon payments are usually level until the lump sum.","No final payment":"The balloon IS a large final payment.","Interest that never accrues":"Interest accrues normally."}},
+{topic:"Mortgage Products",q:"A bridge loan is typically used to:",options:["Provide short-term financing to buy a new home before selling the current one","Permanently finance a 30-year purchase","Insure against default","Consolidate student loans"],answer:0,explain:"A bridge (swing) loan is short-term financing that 'bridges' the gap between purchasing a new property and selling the existing one.",whyWrong:{"Permanently finance a 30-year purchase":"Bridge loans are short-term, not permanent.","Insure against default":"Not an insurance product.","Consolidate student loans":"Unrelated purpose."}},
+{topic:"Mortgage Products",q:"'Discount points' paid at closing are used to:",options:["Buy down (lower) the interest rate","Increase the loan balance","Pay property taxes","Cover the appraisal"],answer:0,explain:"One discount point equals 1% of the loan amount and is prepaid interest that lowers the note rate — useful when the borrower plans to keep the loan long enough to recoup the cost.",whyWrong:{"Increase the loan balance":"Points are a fee, not added principal.","Pay property taxes":"Taxes are handled via escrow.","Cover the appraisal":"Appraisal is a separate fee."}},
+/* ---- Underwriting & Qualifying ---- */
+{topic:"Underwriting & Qualifying",q:"Loan-to-Value (LTV) ratio is calculated as:",options:["Loan amount ÷ appraised value (or purchase price, whichever is lower)","Monthly debt ÷ income","Value ÷ loan amount","Down payment ÷ income"],answer:0,explain:"LTV = loan amount divided by the lesser of appraised value or sales price. A higher LTV means more lender risk and often PMI.",whyWrong:{"Monthly debt ÷ income":"That is the debt-to-income ratio.","Value ÷ loan amount":"The ratio is inverted here.","Down payment ÷ income":"Not a recognized ratio."}},
+{topic:"Underwriting & Qualifying",q:"The 'front-end' (housing) debt-to-income ratio measures:",options:["Total monthly debts ÷ gross income","Housing payment (PITI) ÷ gross monthly income","Loan amount ÷ value","Net income ÷ debts"],answer:1,explain:"The front-end ratio compares the total housing payment (principal, interest, taxes, insurance, plus HOA/MI) to gross monthly income.",whyWrong:{"Total monthly debts ÷ gross income":"That is the back-end ratio.","Loan amount ÷ value":"That is LTV.","Net income ÷ debts":"Ratios use gross income, and this is inverted."}},
+{topic:"Underwriting & Qualifying",q:"The 'back-end' DTI ratio includes:",options:["Only the mortgage payment","The housing payment PLUS all other recurring monthly debts (car, cards, student loans) ÷ gross income","Only credit-card debt","Utilities and groceries"],answer:1,explain:"Back-end DTI adds all recurring monthly obligations to the housing payment and divides by gross monthly income; it is a key qualifying metric.",whyWrong:{"Only the mortgage payment":"That is closer to the front-end ratio.","Only credit-card debt":"It includes all recurring debts, not just cards.","Utilities and groceries":"Variable living expenses are generally excluded."}},
+{topic:"Underwriting & Qualifying",q:"The Qualified Mortgage rule historically emphasized a back-end DTI generally not exceeding:",options:["43%","20%","65%","80%"],answer:0,explain:"The classic QM standard used a 43% back-end DTI limit as a key benchmark (rules have since shifted toward a price-based approach, but 43% remains the exam-tested figure).",whyWrong:{"20%":"Far below typical qualifying limits.","65%":"Well above prudent QM standards.","80%":"That number relates to LTV, not DTI."}},
+{topic:"Underwriting & Qualifying",q:"The 'three C's' (sometimes four) of underwriting include:",options:["Credit, Capacity, and Collateral","Cash, Comfort, and Convenience","Contract, Closing, and Commission","Cost, Commission, and Credit"],answer:0,explain:"Underwriters evaluate Credit (willingness to repay), Capacity (ability to repay/income & DTI), and Collateral (the property/appraisal); Capital (reserves) is often the fourth C.",whyWrong:{"Cash, Comfort, and Convenience":"Not underwriting criteria.","Contract, Closing, and Commission":"These are transaction steps, not the C's.","Cost, Commission, and Credit":"Only credit belongs to the C's."}},
+{topic:"Underwriting & Qualifying",q:"An appraisal in mortgage underwriting primarily establishes:",options:["The borrower's income","The market value of the collateral property","The interest rate","The borrower's credit score"],answer:1,explain:"The appraisal provides an independent opinion of the property's market value, protecting the lender by confirming the collateral supports the loan amount.",whyWrong:{"The borrower's income":"Income is verified through documentation, not the appraisal.","The interest rate":"Set by pricing, not the appraisal.","The borrower's credit score":"Comes from the credit report."}},
+{topic:"Underwriting & Qualifying",q:"If a property appraises BELOW the purchase price, a typical result is:",options:["The lender bases the loan on the lower appraised value, so the buyer may need more cash or renegotiate","The lender automatically lends the full price","The appraisal is ignored","The interest rate drops"],answer:0,explain:"Lenders use the LOWER of price or appraised value for LTV. A low appraisal can require a larger down payment, price renegotiation, or a new appraisal.",whyWrong:{"The lender automatically lends the full price":"Lenders limit LTV to appraised value.","The appraisal is ignored":"The appraisal governs the collateral value.","The interest rate drops":"A low appraisal does not lower the rate."}},
+{topic:"Underwriting & Qualifying",q:"A FICO credit score generally ranges from:",options:["0 to 100","300 to 850","1 to 10","500 to 1000"],answer:1,explain:"FICO scores range from 300 to 850; higher scores indicate lower credit risk and typically yield better loan pricing.",whyWrong:{"0 to 100":"Incorrect range.","1 to 10":"Incorrect range.","500 to 1000":"Incorrect upper and lower bounds."}},
+{topic:"Underwriting & Qualifying",q:"'Reserves' in underwriting refer to:",options:["The lender's profit margin","Liquid assets a borrower has left after closing, often measured in months of housing payments","Unpaid property taxes","The appraisal fee"],answer:1,explain:"Reserves are the borrower's remaining liquid assets after down payment and closing costs, expressed as a number of months of PITI — a cushion against payment disruption.",whyWrong:{"The lender's profit margin":"Not what reserves mean.","Unpaid property taxes":"Unrelated to reserves.","The appraisal fee":"A closing cost, not a reserve."}},
+{topic:"Underwriting & Qualifying",q:"Automated Underwriting Systems such as Desktop Underwriter (DU) or Loan Prospector/LPA are used to:",options:["Set property tax rates","Evaluate loan applications against investor guidelines and return a recommendation","Draw up the deed","Order homeowner's insurance"],answer:1,explain:"AUS platforms analyze credit, income, assets, and property data against GSE/investor rules and return findings (e.g., Approve/Eligible), streamlining underwriting.",whyWrong:{"Set property tax rates":"Taxes are set by government, not an AUS.","Draw up the deed":"Handled by title/escrow.","Order homeowner's insurance":"A separate step from AUS analysis."}},
+/* ---- General Mortgage Concepts ---- */
+{topic:"General Mortgage Concepts",q:"A promissory note is:",options:["The document pledging the property as security","The borrower's written promise to repay the debt","The deed transferring title","The appraisal report"],answer:1,explain:"The promissory note is the borrower's personal promise to repay, stating amount, rate, term, and payment terms. The security instrument (mortgage or deed of trust) pledges the property.",whyWrong:{"The document pledging the property as security":"That is the mortgage/deed of trust, not the note.","The deed transferring title":"A grant/warranty deed transfers ownership.","The appraisal report":"Establishes value, not the promise to repay."}},
+{topic:"General Mortgage Concepts",q:"In a deed of trust (used in California), the three parties are:",options:["Buyer, seller, agent","Trustor (borrower), trustee, and beneficiary (lender)","Grantor, grantee, notary","Mortgagor, mortgagee, insurer"],answer:1,explain:"California primarily uses deeds of trust: the trustor (borrower) conveys bare legal title to a trustee to hold for the beneficiary (lender) until the debt is paid.",whyWrong:{"Buyer, seller, agent":"These are transaction roles, not deed-of-trust parties.","Grantor, grantee, notary":"These relate to deeds of conveyance.","Mortgagor, mortgagee, insurer":"That is mortgage (two-party) terminology plus an insurer."}},
+{topic:"General Mortgage Concepts",q:"A 'lien' on real property is:",options:["A physical improvement","A legal claim or encumbrance securing payment of a debt","A type of insurance","An ownership deed"],answer:1,explain:"A lien is a monetary encumbrance giving a creditor the right to have the debt satisfied from the property, potentially through foreclosure.",whyWrong:{"A physical improvement":"That is not a lien.","A type of insurance":"A lien is not insurance.","An ownership deed":"A deed conveys title; a lien is a claim against it."}},
+{topic:"General Mortgage Concepts",q:"'PITI' stands for:",options:["Principal, Interest, Taxes, Insurance","Points, Index, Term, Interest","Prepayment, Impound, Title, Interest","Principal, Income, Total, Insurance"],answer:0,explain:"PITI is the total monthly housing payment: Principal, Interest, property Taxes, and Insurance (hazard and, if applicable, mortgage insurance).",whyWrong:{"Points, Index, Term, Interest":"Incorrect expansion.","Prepayment, Impound, Title, Interest":"Incorrect expansion.","Principal, Income, Total, Insurance":"Incorrect expansion."}},
+{topic:"General Mortgage Concepts",q:"An impound (escrow) account is used to:",options:["Hold the borrower's down payment","Collect monthly amounts to pay property taxes and insurance when due","Store the promissory note","Pay the loan officer"],answer:1,explain:"An impound/escrow account collects 1/12 of annual taxes and insurance each month so the servicer can pay those bills on the borrower's behalf when due.",whyWrong:{"Hold the borrower's down payment":"Down payment goes toward the purchase, not impounds.","Store the promissory note":"Documents are held elsewhere.","Pay the loan officer":"Escrow does not pay MLOs."}},
+{topic:"General Mortgage Concepts",q:"An 'acceleration clause' in a note allows the lender to:",options:["Increase the loan amount","Demand the entire balance due upon default","Lower the interest rate","Extend the term automatically"],answer:1,explain:"An acceleration clause lets the lender call the full balance immediately due when the borrower defaults (e.g., missed payments), a prerequisite to foreclosure.",whyWrong:{"Increase the loan amount":"Acceleration does not add principal.","Lower the interest rate":"Unrelated.","Extend the term automatically":"The opposite — it demands full payment."}},
+{topic:"General Mortgage Concepts",q:"A 'due-on-sale' (alienation) clause allows the lender to:",options:["Require payoff of the loan when the property is sold or transferred","Forgive the loan on sale","Transfer the loan automatically to the buyer","Reduce the rate on sale"],answer:0,explain:"A due-on-sale clause lets the lender demand full repayment if the property is sold or title transferred, preventing non-approved loan assumptions.",whyWrong:{"Forgive the loan on sale":"The loan is not forgiven.","Transfer the loan automatically to the buyer":"That would be an assumption, which the clause restricts.","Reduce the rate on sale":"No rate reduction is triggered."}},
+{topic:"General Mortgage Concepts",q:"'Subordination' refers to:",options:["Paying off a loan early","A lienholder agreeing to take a lower priority position than another lien","Increasing the loan balance","Removing a co-borrower"],answer:1,explain:"A subordination agreement changes lien priority, allowing (for example) a refinanced first mortgage to remain senior to an existing second lien.",whyWrong:{"Paying off a loan early":"That is prepayment.","Increasing the loan balance":"Unrelated to priority.","Removing a co-borrower":"A separate concept."}},
+{topic:"General Mortgage Concepts",q:"Lien priority is generally determined by:",options:["The size of the loan","The order of recording ('first in time, first in right'), with certain exceptions like property tax liens","The borrower's credit score","Alphabetical order of lenders"],answer:1,explain:"Priority usually follows recording date/time; however, property tax and special assessment liens take priority regardless of when recorded.",whyWrong:{"The size of the loan":"Amount does not set priority.","The borrower's credit score":"Irrelevant to lien priority.","Alphabetical order of lenders":"Not a real rule."}},
+{topic:"General Mortgage Concepts",q:"Title insurance protects against:",options:["Physical damage to the home","Losses from defects in title, liens, or ownership claims not found in the public record search","Job loss","Rising interest rates"],answer:1,explain:"Title insurance indemnifies the insured (owner and/or lender) against covered title defects, undisclosed liens, forgery, or competing ownership claims.",whyWrong:{"Physical damage to the home":"That is hazard/homeowner's insurance.","Job loss":"Not covered by title insurance.","Rising interest rates":"Not an insurable title risk."}},
+{topic:"General Mortgage Concepts",q:"A 'rate lock' is:",options:["A guarantee that the appraisal will come in high","A commitment fixing the interest rate for a set period while the loan is processed","A prohibition on refinancing","A cap on property taxes"],answer:1,explain:"A rate lock secures a specific interest rate (and points) for a defined number of days, protecting the borrower from rate increases before closing.",whyWrong:{"A guarantee that the appraisal will come in high":"Locks concern rate, not appraisal value.","A prohibition on refinancing":"A lock does not restrict future refinancing.","A cap on property taxes":"Unrelated."}},
+{topic:"General Mortgage Concepts",q:"The secondary mortgage market is where:",options:["Borrowers apply for loans","Existing loans are bought and sold (e.g., to Fannie Mae, Freddie Mac, Ginnie Mae)","Homes are auctioned","Appraisals are ordered"],answer:1,explain:"In the secondary market, originated loans are sold to investors and GSEs, replenishing lender liquidity so they can make new loans.",whyWrong:{"Borrowers apply for loans":"That is the primary market.","Homes are auctioned":"Not the secondary market.","Appraisals are ordered":"An origination task, not secondary market activity."}},
+{topic:"General Mortgage Concepts",q:"Fannie Mae and Freddie Mac are:",options:["Federal agencies that directly lend to consumers","Government-sponsored enterprises (GSEs) that buy loans on the secondary market","Private title companies","Credit bureaus"],answer:1,explain:"Fannie Mae and Freddie Mac are GSEs that purchase and securitize conforming loans, providing liquidity to the mortgage market. They do not lend directly to consumers.",whyWrong:{"Federal agencies that directly lend to consumers":"They buy loans; they don't originate to consumers.","Private title companies":"Incorrect.","Credit bureaus":"Equifax/Experian/TransUnion are the bureaus."}},
+{topic:"General Mortgage Concepts",q:"'Amortization' means:",options:["The gradual repayment of a loan through scheduled payments of principal and interest","The increase in a loan balance","The transfer of title","The appraisal process"],answer:0,explain:"Amortization is the process of paying off debt over time via regular payments allocated between interest and principal until the balance reaches zero.",whyWrong:{"The increase in a loan balance":"That is negative amortization.","The transfer of title":"A deed function.","The appraisal process":"Valuation, not repayment."}},
+{topic:"General Mortgage Concepts",q:"A 'seller carryback' (purchase-money seller financing) occurs when:",options:["The seller provides financing to the buyer, taking back a note and deed of trust","The buyer pays all cash","The lender forecloses","The buyer assumes an FHA loan"],answer:0,explain:"In a carryback, the seller acts as lender, carrying a note secured by a deed of trust on the property being sold — a form of purchase-money financing.",whyWrong:{"The buyer pays all cash":"No financing means no carryback.","The lender forecloses":"Unrelated event.","The buyer assumes an FHA loan":"Assumption is different from seller financing."}},
+{topic:"General Mortgage Concepts",q:"The APR is typically HIGHER than the note rate because it:",options:["Includes certain finance charges and fees spread over the loan term","Excludes all fees","Is the same as the note rate","Reflects only the down payment"],answer:0,explain:"APR incorporates prepaid finance charges (points, certain fees) in addition to interest, so it is usually higher than the stated note rate.",whyWrong:{"Excludes all fees":"It includes many finance charges.","Is the same as the note rate":"It usually exceeds the note rate.","Reflects only the down payment":"APR is unrelated to down payment size."}},
+{topic:"General Mortgage Concepts",q:"A 'point' equals what percentage of the loan amount?",options:["0.1%","1%","5%","10%"],answer:1,explain:"One point equals 1% of the loan amount (e.g., 1 point on a $300,000 loan = $3,000).",whyWrong:{"0.1%":"Too small.","5%":"That would be five points.","10%":"That would be ten points."}},
+{topic:"General Mortgage Concepts",q:"'Equity' in a property is:",options:["The total loan amount","The difference between the property's market value and the debts secured by it","The monthly payment","The property tax owed"],answer:1,explain:"Equity is market value minus outstanding liens — the owner's actual stake, which grows through appreciation and principal paydown.",whyWrong:{"The total loan amount":"That is debt, not equity.","The monthly payment":"A payment, not equity.","The property tax owed":"A tax liability, not equity."}},
+/* ---- Ethics & Fraud ---- */
+{topic:"Ethics & Fraud",q:"'Mortgage fraud for property' (fraud for housing) typically involves:",options:["A borrower misrepresenting information to obtain a home they intend to occupy","An organized scheme to steal loan proceeds","Legitimate down-payment assistance","Paying discount points"],answer:0,explain:"Fraud for property/housing involves a borrower misstating income, employment, or assets to qualify for a home they intend to live in. Fraud for profit is an organized scheme to extract proceeds.",whyWrong:{"An organized scheme to steal loan proceeds":"That describes fraud for profit.","Legitimate down-payment assistance":"Legal assistance is not fraud.","Paying discount points":"A legitimate practice."}},
+{topic:"Ethics & Fraud",q:"An 'occupancy fraud' occurs when a borrower:",options:["States a rental/investment property will be owner-occupied to get better terms","Occupies their own primary residence","Buys a second home honestly","Rents out a room legally"],answer:0,explain:"Occupancy fraud is falsely claiming a property will be a primary residence (which gets lower rates/down payments) when it is actually an investment property.",whyWrong:{"Occupies their own primary residence":"Truthful occupancy is not fraud.","Buys a second home honestly":"Honest disclosure is not fraud.","Rents out a room legally":"Lawful and not fraud."}},
+{topic:"Ethics & Fraud",q:"A 'straw buyer' scheme involves:",options:["Using someone else's identity/credit to obtain a loan for a hidden true purchaser","A first-time homebuyer program","A co-signer who intends to help repay","Gift funds properly documented"],answer:0,explain:"A straw buyer allows their name and credit to be used to obtain financing for someone who conceals their involvement — a form of mortgage fraud.",whyWrong:{"A first-time homebuyer program":"A legitimate program.","A co-signer who intends to help repay":"Legitimate co-signing is disclosed.","Gift funds properly documented":"Properly disclosed gifts are legal."}},
+{topic:"Ethics & Fraud",q:"'Property flipping' becomes illegal mortgage fraud when it involves:",options:["Buying, renovating, and reselling at a market price","Fraudulent appraisals and misrepresentations to inflate value on a quick resale","Paying capital gains tax","Hiring a licensed contractor"],answer:1,explain:"Legal flipping (buy-improve-sell) is fine; illegal flipping uses inflated/fraudulent appraisals and false statements to obtain loans exceeding true value.",whyWrong:{"Buying, renovating, and reselling at a market price":"That is legitimate investing.","Paying capital gains tax":"A lawful obligation.","Hiring a licensed contractor":"Perfectly legal."}},
+{topic:"Ethics & Fraud",q:"If an MLO knowingly inflates a borrower's income on an application, the MLO has:",options:["Provided good customer service","Committed mortgage fraud (a federal crime)","Followed ATR rules","Made a permitted estimate"],answer:1,explain:"Deliberately falsifying income is loan/application fraud, exposing the MLO to criminal liability, license revocation, and civil penalties.",whyWrong:{"Provided good customer service":"Fraud harms the borrower and lender.","Followed ATR rules":"It violates ATR by using false data.","Made a permitted estimate":"Fabrication is not a permitted estimate."}},
+{topic:"Ethics & Fraud",q:"An MLO's ethical duty when a borrower doesn't qualify is to:",options:["Falsify documents to make it work","Be honest, explain the shortfall, and discuss legitimate options or timing","Ignore the borrower","Steer them to a costlier loan for higher commission"],answer:1,explain:"The ethical course is truthful communication and helping the borrower understand realistic paths forward, never fabrication or steering for personal gain.",whyWrong:{"Falsify documents to make it work":"That is fraud.","Ignore the borrower":"Fails the duty of honest service.","Steer them to a costlier loan for higher commission":"Prohibited steering and a conflict of interest."}},
+{topic:"Ethics & Fraud",q:"'Equity skimming' is a scheme in which:",options:["An investor collects rent or loan proceeds from a property while letting the mortgage go unpaid, stripping value","A homeowner builds equity through payments","A lender lowers the rate","A borrower makes extra principal payments"],answer:0,explain:"Equity skimming diverts a property's value/rents to the perpetrator while the underlying loan defaults, harming lenders and often tenants.",whyWrong:{"A homeowner builds equity through payments":"That is legitimate.","A lender lowers the rate":"Unrelated.","A borrower makes extra principal payments":"That builds equity honestly."}},
+{topic:"Ethics & Fraud",q:"Under the Bank Secrecy Act/AML rules, mortgage lenders may be required to file a ______ when they detect possible fraud or money laundering.",options:["Loan Estimate","Suspicious Activity Report (SAR)","Closing Disclosure","1003 form"],answer:1,explain:"Covered institutions must file a Suspicious Activity Report (SAR) with FinCEN when they identify transactions that may involve fraud or money laundering.",whyWrong:{"Loan Estimate":"A consumer cost disclosure, not a fraud report.","Closing Disclosure":"A closing document, not a SAR.","1003 form":"The loan application form."}},
+{topic:"Ethics & Fraud",q:"A 'silent second' is a fraudulent arrangement in which:",options:["A second mortgage or seller carryback is concealed from the first lender to disguise the true down payment","A borrower legally discloses all financing","A lender records a subordination agreement","An impound account is set up"],answer:0,explain:"A 'silent second' hides additional financing (often covering the down payment) from the primary lender, misrepresenting the borrower's true investment and risk.",whyWrong:{"A borrower legally discloses all financing":"Full disclosure is legitimate.","A lender records a subordination agreement":"A legal, disclosed practice.","An impound account is set up":"A normal servicing function."}},
+{topic:"Ethics & Fraud",q:"An MLO who receives a 'thing of value' for referring the borrower to a particular title company has potentially violated:",options:["RESPA Section 8 (anti-kickback)","The Fair Housing Act","HMDA","Reg C"],answer:0,explain:"Accepting anything of value in exchange for referring settlement-service business violates RESPA Section 8's anti-kickback provisions.",whyWrong:{"The Fair Housing Act":"Concerns discrimination, not kickbacks.","HMDA":"A data-reporting law.","Reg C":"Implements HMDA, not anti-kickback rules."}},
+{topic:"Ethics & Fraud",q:"'Loan churning' (repeated unnecessary refinancing) harms borrowers primarily by:",options:["Lowering their rate each time","Repeatedly charging fees/points that strip equity without real benefit","Building equity faster","Improving their credit score"],answer:1,explain:"Churning generates repeated fees and points that erode equity while providing little or no net benefit to the borrower — an abusive, often fraudulent practice.",whyWrong:{"Lowering their rate each time":"Churning is defined by lack of genuine benefit.","Building equity faster":"It strips equity via costs.","Improving their credit score":"Not the effect or purpose."}},
+{topic:"Ethics & Fraud",q:"If an MLO discovers a borrower submitted a fake bank statement, the MLO should:",options:["Submit it anyway to close the loan","Decline to use the fraudulent document and follow company/legal reporting procedures","Alter it to look more realistic","Keep it secret and proceed"],answer:1,explain:"The MLO must not knowingly use fraudulent documents and should follow lawful reporting and compliance procedures; participating would be fraud.",whyWrong:{"Submit it anyway to close the loan":"Knowingly using fraud is a crime.","Alter it to look more realistic":"Escalates the fraud.","Keep it secret and proceed":"Concealment is complicity."}},
+/* ---- CA Law & DRE ---- */
+{topic:"CA Law & DRE",q:"In California, real estate licensing and real-estate-licensee MLO endorsements are administered by the:",options:["Department of Motor Vehicles","Department of Real Estate (DRE)","Franchise Tax Board","Contractors State License Board"],answer:1,explain:"The California DRE licenses real estate salespersons and brokers and, together with NMLS, handles the MLO license endorsement for real estate licensees who originate loans.",whyWrong:{"Department of Motor Vehicles":"Handles vehicles, not real estate.","Franchise Tax Board":"Handles state taxes.","Contractors State License Board":"Licenses contractors."}},
+{topic:"CA Law & DRE",q:"To originate residential mortgage loans as a California real estate LICENSEE, one must:",options:["Only hold a business license","Hold a DRE real estate license AND obtain an MLO license endorsement through NMLS","Register with the DMV","Pass the bar exam"],answer:1,explain:"A DRE licensee who originates loans must hold both the underlying real estate license and an NMLS MLO endorsement, satisfying SAFE Act education, testing, and background requirements.",whyWrong:{"Only hold a business license":"A business license does not authorize loan origination.","Register with the DMV":"Irrelevant.","Pass the bar exam":"Not required to originate loans."}},
+{topic:"CA Law & DRE",q:"California primarily uses which security instrument for real estate loans, allowing non-judicial foreclosure?",options:["Mortgage with judicial foreclosure only","Deed of trust with power of sale","Land contract only","Bill of sale"],answer:1,explain:"California predominantly uses deeds of trust containing a power-of-sale clause, permitting faster non-judicial foreclosure through the trustee.",whyWrong:{"Mortgage with judicial foreclosure only":"California more commonly uses deeds of trust and non-judicial foreclosure.","Land contract only":"Not the standard security instrument.","Bill of sale":"Used for personal property, not real estate loans."}},
+{topic:"CA Law & DRE",q:"In a California non-judicial foreclosure, the process typically begins with recording a:",options:["Notice of Default (NOD)","Grant deed","Loan Estimate","Reconveyance"],answer:0,explain:"Non-judicial foreclosure starts with recording a Notice of Default after the borrower is in default, followed later by a Notice of Trustee's Sale.",whyWrong:{"Grant deed":"Transfers ownership; not a foreclosure step.","Loan Estimate":"An origination disclosure.","Reconveyance":"Occurs when the loan is PAID OFF, releasing the lien."}},
+{topic:"CA Law & DRE",q:"After a California Notice of Default is recorded, the borrower generally has a reinstatement period of at least:",options:["10 days","90 days (before the Notice of Trustee's Sale)","1 year","No reinstatement period"],answer:1,explain:"The borrower typically has a 90-day reinstatement period after the NOD before a Notice of Trustee's Sale can be recorded; reinstatement rights continue until shortly before the sale.",whyWrong:{"10 days":"Too short.","1 year":"Exceeds the standard period.","No reinstatement period":"California law provides reinstatement rights."}},
+{topic:"CA Law & DRE",q:"A 'reconveyance' (deed of reconveyance) in California is issued when:",options:["The borrower defaults","The loan is paid in full and the trustee releases the lien back to the borrower","The property is sold at foreclosure","A new loan is originated"],answer:1,explain:"When the debt is satisfied, the beneficiary directs the trustee to execute a deed of reconveyance, transferring legal title back to the trustor and clearing the lien.",whyWrong:{"The borrower defaults":"Default leads to foreclosure, not reconveyance.","The property is sold at foreclosure":"That produces a trustee's deed, not a reconveyance.","A new loan is originated":"Origination does not trigger reconveyance."}},
+{topic:"CA Law & DRE",q:"California's usury law generally limits interest on certain non-exempt loans, but loans arranged by a licensed real estate broker are:",options:["Always void","Exempt from the usury limits","Capped at 5%","Subject to double the usury rate"],answer:1,explain:"Loans made or arranged by a licensed California real estate broker are exempt from the state constitutional usury limits, a key exemption for broker-arranged financing.",whyWrong:{"Always void":"Broker-arranged loans are valid and exempt.","Capped at 5%":"No such cap applies to exempt loans.","Subject to double the usury rate":"Incorrect."}},
+{topic:"CA Law & DRE",q:"Under California's Mortgage Loan Disclosure Statement (MLDS) requirements, a broker arranging a loan must:",options:["Never disclose costs","Provide the borrower a disclosure of loan terms, costs, and broker compensation","Only disclose the interest rate","Disclose only after closing"],answer:1,explain:"California requires brokers to give borrowers a Mortgage Loan Disclosure Statement detailing costs, terms, and broker compensation, typically within 3 business days of application.",whyWrong:{"Never disclose costs":"Disclosure is mandatory.","Only disclose the interest rate":"Full cost and compensation disclosure is required.","Disclose only after closing":"Disclosure must be timely, near application."}},
+{topic:"CA Law & DRE",q:"A California real estate broker who handles clients' money must:",options:["Commingle it with personal funds","Maintain a trust account and keep proper records, avoiding commingling","Keep it in cash at the office","Deposit it in the MLO's personal account"],answer:1,explain:"Brokers must place client funds in a designated trust account and keep accurate records; commingling trust funds with personal or business funds is a serious violation.",whyWrong:{"Commingle it with personal funds":"Commingling is prohibited.","Keep it in cash at the office":"Improper handling of trust funds.","Deposit it in the MLO's personal account":"A serious trust-fund violation."}},
+{topic:"CA Law & DRE",q:"The California DRE can discipline a licensee for which of the following?",options:["Fraud, misrepresentation, or commingling of trust funds","Earning a lawful commission","Advertising with the required license number","Providing accurate disclosures"],answer:0,explain:"The DRE may suspend or revoke licenses for fraud, misrepresentation, dishonest dealing, commingling, and other violations of the Real Estate Law.",whyWrong:{"Earning a lawful commission":"Lawful compensation is not a violation.","Advertising with the required license number":"That is a compliance requirement, not a violation.","Providing accurate disclosures":"Compliance, not misconduct."}},
+{topic:"CA Law & DRE",q:"California's 'per diem interest' rule limits a lender's ability to charge interest:",options:["For more than one day before the loan funds are disbursed/available","After the loan is paid off","On the down payment","On escrow balances"],answer:0,explain:"California law restricts charging per-diem interest for a period more than one day prior to the date loan funds are disbursed, protecting borrowers from paying interest before they have the money.",whyWrong:{"After the loan is paid off":"Interest stops at payoff regardless.","On the down payment":"Interest is charged on the loan, not the down payment.","On escrow balances":"Not the focus of the per-diem rule."}},
+{topic:"CA Law & DRE",q:"Under California anti-deficiency protections, a lender foreclosing on a purchase-money loan for an owner-occupied 1–4 unit dwelling generally:",options:["May pursue the borrower for a deficiency judgment","May NOT pursue a deficiency judgment against the borrower","Can seize other assets automatically","Can double the debt"],answer:1,explain:"California's purchase-money anti-deficiency statute bars a deficiency judgment after foreclosure on a purchase-money loan secured by an owner-occupied 1–4 unit residence.",whyWrong:{"May pursue the borrower for a deficiency judgment":"Barred for covered purchase-money loans.","Can seize other assets automatically":"Prohibited for protected loans.","Can double the debt":"No such remedy exists."}},
+{topic:"CA Law & DRE",q:"California requires most residential sellers/lenders to provide which environmental/hazard-related disclosures?",options:["Natural Hazard Disclosure and, for pre-1978 homes, a lead-based paint disclosure","Only the interest rate","A political affiliation statement","The lender's tax return"],answer:0,explain:"California mandates a Natural Hazard Disclosure Statement (flood, fire, seismic zones, etc.), and federal law requires lead-based paint disclosure for housing built before 1978.",whyWrong:{"Only the interest rate":"Far narrower than required disclosures.","A political affiliation statement":"Not a legal requirement.","The lender's tax return":"Never required."}},
+{topic:"CA Law & DRE",q:"A California 'threshold' broker (making/arranging a high volume of certain loans) has additional obligations to:",options:["Ignore reporting requirements","File reports with the DRE and follow trust-fund and record-keeping rules","Skip disclosures","Avoid licensing"],answer:1,explain:"Threshold brokers who exceed specified loan volumes must file periodic reports with the DRE and comply with heightened trust-fund handling and record-keeping requirements.",whyWrong:{"Ignore reporting requirements":"They face MORE reporting, not less.","Skip disclosures":"Disclosures still apply.","Avoid licensing":"Licensing is still required."}},
+{topic:"CA Law & DRE",q:"Under the California Homeowner Bill of Rights, 'dual tracking' — pursuing foreclosure while a complete loan-modification application is pending — is:",options:["Encouraged","Generally prohibited","Required by law","Only allowed for FHA loans"],answer:1,explain:"The California Homeowner Bill of Rights restricts dual tracking, generally barring a servicer from advancing foreclosure while a complete loss-mitigation/modification application is under review.",whyWrong:{"Encouraged":"It is restricted, not encouraged.","Required by law":"The law prohibits it.","Only allowed for FHA loans":"The restriction is not limited that way."}},
+{topic:"CA Law & DRE",q:"A California MLO endorsement on a DRE license must be renewed:",options:["Only once","Annually through NMLS, in addition to the DRE license renewal","Every 10 years","Never"],answer:1,explain:"The NMLS MLO endorsement renews annually (with CE), separate from the four-year DRE real estate license renewal cycle.",whyWrong:{"Only once":"Annual renewal is required.","Every 10 years":"Renewal is annual.","Never":"Renewal is mandatory."}},
+{topic:"CA Law & DRE",q:"California requires that advertising by a licensed MLO/broker include:",options:["The broker's or MLO's license identification number","A photo of the property","The borrower's income","The appraisal value"],answer:0,explain:"California advertising rules require licensees to disclose their DRE license number (and NMLS ID for MLO solicitations), promoting transparency and accountability.",whyWrong:{"A photo of the property":"Not a legal requirement.","The borrower's income":"Confidential; never advertised.","The appraisal value":"Not required in advertising."}},
+{topic:"CA Law & DRE",q:"If a California borrower's loan is 'federally related' and also arranged by a DRE broker, the transaction must comply with:",options:["Only federal law","Only California law","Both applicable federal laws (TILA, RESPA, etc.) AND California disclosure/licensing law","Neither"],answer:2,explain:"Broker-arranged federally related loans must satisfy both federal consumer-protection laws and California-specific disclosure, licensing, and trust-fund requirements.",whyWrong:{"Only federal law":"State requirements also apply.","Only California law":"Federal requirements also apply.","Neither":"Both bodies of law apply."}},
+{topic:"CA Law & DRE",q:"A trustee's sale in a California non-judicial foreclosure results in:",options:["A grant deed to the borrower","A trustee's deed upon sale conveying title to the winning bidder","Automatic loan forgiveness","A new promissory note"],answer:1,explain:"At the trustee's sale, the property is sold to the highest bidder and title passes via a trustee's deed upon sale; non-judicial foreclosure generally waives the lender's right to a deficiency.",whyWrong:{"A grant deed to the borrower":"The borrower loses title in foreclosure.","Automatic loan forgiveness":"The debt is satisfied through the sale, not forgiven outright.","A new promissory note":"No new note is created."}},
+{topic:"CA Law & DRE",q:"California's 'right of redemption' after a NON-judicial (trustee's) foreclosure sale is:",options:["One year","Generally none once the trustee's sale is complete","Five years","Ninety days after sale"],answer:1,explain:"After a completed non-judicial trustee's sale, the borrower generally has NO statutory right of redemption. Redemption rights primarily attach to judicial foreclosures.",whyWrong:{"One year":"That applies to certain judicial foreclosures, not trustee's sales.","Five years":"No such period exists.","Ninety days after sale":"Reinstatement (before sale) differs from post-sale redemption."}},
+{topic:"CA Law & DRE",q:"Under California law, a mortgage broker generally owes the borrower:",options:["No duties at all","A fiduciary duty of good faith, honesty, and fair dealing","A duty to maximize the broker's own fee","Only a duty to the lender"],answer:1,explain:"California courts recognize that a mortgage broker arranging a loan owes the borrower a fiduciary duty, including honesty, good faith, and disclosure of material facts.",whyWrong:{"No duties at all":"Brokers owe fiduciary duties.","A duty to maximize the broker's own fee":"Self-dealing violates the fiduciary duty.","Only a duty to the lender":"The duty runs to the borrower-client as well."}},
+/* ---- Additional questions ---- */
+{topic:"TILA / Reg Z",q:"Under Reg Z, when must an MLO's compensation be set for a given transaction?",options:["It can change after the borrower locks a higher rate","It cannot be increased based on the loan's terms, and is generally set in advance","It rises with the interest rate","It is negotiated at closing based on profit"],answer:1,explain:"Compensation cannot vary with loan terms and is generally established beforehand under the LO comp rule to prevent incentives that harm the borrower.",whyWrong:{"It can change after the borrower locks a higher rate":"Tying pay to rate is prohibited steering.","It rises with the interest rate":"Explicitly barred.","It is negotiated at closing based on profit":"Compensation cannot be based on transaction terms/profit."}},
+{topic:"TILA / Reg Z",q:"A 'business day' for the TILA rescission period is defined as:",options:["Monday through Friday only, excluding all holidays","All calendar days including Sundays and legal public holidays","Any day the creditor's offices are open to conduct substantially all business","Only days the borrower is available"],answer:2,explain:"For rescission and disclosures, a 'business day' is generally any day the creditor is open for substantially all of its business functions; Sundays and federal holidays are excluded from this 'specific' definition.",whyWrong:{"Monday through Friday only, excluding all holidays":"The rule keys off the creditor's open days, and the specific definition excludes Sundays and legal holidays.","All calendar days including Sundays and legal public holidays":"Sundays and legal holidays are excluded under the specific definition.","Only days the borrower is available":"Borrower availability is irrelevant."}},
+{topic:"RESPA / Reg X",q:"Under RESPA, the Special Information Booklet must generally be provided for:",options:["Refinances only","Purchase transactions of 1–4 family residential property","Commercial loans","Auto loans"],answer:1,explain:"The Special Information/booklet (Your Home Loan Toolkit) is provided to borrowers in purchase-money transactions on residential property to explain the settlement process.",whyWrong:{"Refinances only":"It is primarily for purchase transactions.","Commercial loans":"RESPA covers residential, not commercial.","Auto loans":"Not real estate settlement."}},
+{topic:"RESPA / Reg X",q:"A markup with no additional service performed (e.g., a $50 credit report marked up to $150) violates RESPA because it is:",options:["An unearned fee","A legitimate convenience charge","A required disclosure","A discount point"],answer:0,explain:"Charging more than the actual cost of a service without performing additional work is a prohibited unearned fee/markup under RESPA.",whyWrong:{"A legitimate convenience charge":"RESPA does not permit unearned markups.","A required disclosure":"It's a fee practice, not a disclosure.","A discount point":"Points buy down rate; unrelated."}},
+{topic:"RESPA / Reg X",q:"The 60-day period after a servicing transfer during which a payment sent to the OLD servicer cannot be treated as late is intended to:",options:["Protect the borrower during the transition","Speed up foreclosure","Increase the interest rate","Cancel the loan"],answer:0,explain:"RESPA's 60-day grace period prevents late fees or adverse credit reporting when a borrower mistakenly pays the prior servicer right after a transfer.",whyWrong:{"Speed up foreclosure":"It protects, not penalizes, the borrower.","Increase the interest rate":"No rate effect.","Cancel the loan":"The loan continues."}},
+{topic:"TRID Disclosures",q:"Which best describes when 'consummation' occurs under TRID?",options:["When the borrower becomes contractually obligated on the loan (varies by state)","When the appraisal is ordered","When the application is submitted","When the property is listed"],answer:0,explain:"Consummation is when the consumer becomes contractually obligated on the credit transaction, which may differ from the closing/funding date depending on state law.",whyWrong:{"When the appraisal is ordered":"Far earlier than consummation.","When the application is submitted":"That triggers the LE, not consummation.","When the property is listed":"Unrelated to the loan contract."}},
+{topic:"TRID Disclosures",q:"If a lender discovers, one day before closing, that the borrower's rate increased enough to make the disclosed APR inaccurate, the lender must:",options:["Close anyway","Provide a corrected Closing Disclosure and wait a new 3 business days","Cancel the loan","Lower the loan amount"],answer:1,explain:"An APR that becomes inaccurate (beyond tolerance) requires a corrected CD and a new 3-business-day waiting period before consummation.",whyWrong:{"Close anyway":"Would violate the re-disclosure/waiting rule.","Cancel the loan":"Not required; re-disclosure fixes it.","Lower the loan amount":"Not the required remedy."}},
+{topic:"TRID Disclosures",q:"On the Loan Estimate, the 'Total Interest Percentage' (TIP) tells the borrower:",options:["The APR","The total amount of interest paid over the loan term as a percentage of the loan amount","The property tax rate","The down payment percentage"],answer:1,explain:"TIP shows total interest paid over the loan's life as a percentage of the principal — a different metric from APR.",whyWrong:{"The APR":"APR is a separate figure.","The property tax rate":"Unrelated.","The down payment percentage":"Not what TIP measures."}},
+{topic:"TRID Disclosures",q:"Recording fees and services the borrower shopped for from the lender's list fall under which tolerance category?",options:["Zero tolerance","10% cumulative tolerance","Unlimited tolerance","No disclosure required"],answer:1,explain:"These items are grouped in the 10% aggregate tolerance bucket — individual items may rise, but the group total can't exceed the estimate by more than 10%.",whyWrong:{"Zero tolerance":"Zero tolerance covers the lender's own fees.","Unlimited tolerance":"That's for prepaids and hazard insurance.","No disclosure required":"All are disclosed."}},
+{topic:"ECOA & Fair Lending",q:"Under ECOA, a creditor must retain records of a credit application for how long?",options:["30 days","25 months for consumer credit","10 years","No retention required"],answer:1,explain:"Reg B requires creditors to retain application records for 25 months (for consumer credit) to allow review for compliance and discrimination.",whyWrong:{"30 days":"Far too short.","10 years":"Longer than required.","No retention required":"Retention is mandatory."}},
+{topic:"ECOA & Fair Lending",q:"Which is a legitimate, non-discriminatory reason to deny a mortgage?",options:["The applicant's national origin","Excessive debt-to-income ratio and insufficient income","The applicant receives public assistance","The applicant's religion"],answer:1,explain:"Denials must rest on legitimate creditworthiness factors — DTI, income, credit history, collateral value — never on protected characteristics.",whyWrong:{"The applicant's national origin":"A prohibited basis.","The applicant receives public assistance":"A protected income source.","The applicant's religion":"A prohibited basis."}},
+{topic:"ECOA & Fair Lending",q:"'Disparate impact' in fair lending means:",options:["Intentional discrimination against an individual","A neutral policy that disproportionately harms a protected class without business justification","A borrower's poor credit","A required disclosure"],answer:1,explain:"Disparate impact occurs when a facially neutral policy has a disproportionately adverse effect on a protected group and isn't justified by legitimate business necessity — actionable even without intent.",whyWrong:{"Intentional discrimination against an individual":"That's disparate treatment, not impact.","A borrower's poor credit":"A legitimate factor.","A required disclosure":"Unrelated concept."}},
+{topic:"ECOA & Fair Lending",q:"Collecting a mortgage applicant's demographic information (race, ethnicity, sex) is:",options:["Prohibited entirely","Required for monitoring purposes under Reg B/HMDA, and the applicant may decline to provide it",'Used to deny the loan',"Kept secret from regulators"],answer:1,explain:"Government monitoring information is collected to detect discrimination; applicants may decline, and the data must NOT be used in the credit decision.",whyWrong:{"Prohibited entirely":"It's required for monitoring.","Used to deny the loan":"Using it to decide is illegal.","Kept secret from regulators":"It's reported to regulators (HMDA)."}},
+{topic:"Underwriting & Qualifying",q:"'Gift funds' used for a down payment generally require:",options:["No documentation","A gift letter stating the funds are a gift with no expectation of repayment","Repayment within one year","A lien on the property"],answer:1,explain:"Gift funds must be documented with a gift letter confirming no repayment is expected, so the amount isn't a hidden debt affecting DTI.",whyWrong:{"No documentation":"Documentation is required.","Repayment within one year":"A repayable gift is actually a loan.","A lien on the property":"Gifts don't create liens."}},
+{topic:"Underwriting & Qualifying",q:"A borrower's 'capacity' in underwriting most directly refers to:",options:["Their willingness to repay","Their ability to repay based on income and existing debts","The property's value","Their credit score"],answer:1,explain:"Capacity measures the borrower's ability to repay — income stability and DTI. Willingness is Credit; the property is Collateral.",whyWrong:{"Their willingness to repay":"That's captured by Credit history.","The property's value":"That's Collateral.","Their credit score":"A component of Credit, not Capacity."}},
+{topic:"Underwriting & Qualifying",q:"If a self-employed borrower applies, a lender typically verifies income using:",options:["A verbal estimate","Signed tax returns and profit-and-loss statements over a period (often 2 years)","The borrower's bank teller","A single pay stub"],answer:1,explain:"Self-employed income is documented with tax returns, P&L statements, and often 1099s over roughly two years to establish stable, ongoing income.",whyWrong:{"A verbal estimate":"Insufficient documentation.","The borrower's bank teller":"Not a verification method.","A single pay stub":"Self-employed borrowers typically lack W-2 pay stubs."}},
+{topic:"Underwriting & Qualifying",q:"An 'appraisal contingency' in a purchase contract protects the:",options:["Buyer, allowing renegotiation or exit if the appraisal comes in low","Seller, guaranteeing full price","Lender, raising the rate","Appraiser, from liability"],answer:0,explain:"An appraisal contingency lets the buyer renegotiate, add cash, or cancel without penalty if the property appraises below the contract price.",whyWrong:{"Seller, guaranteeing full price":"It protects the buyer, not the seller's price.","Lender, raising the rate":"Unrelated to rate.","Appraiser, from liability":"Not its purpose."}},
+{topic:"Mortgage Products",q:"An interest-only loan feature means that, during the interest-only period:",options:["Payments reduce principal quickly","Payments cover only interest, so the principal balance does not decline","The loan is fully amortized","No interest accrues"],answer:1,explain:"During an interest-only period, payments cover only interest; principal stays flat until amortization begins. QMs generally prohibit this feature.",whyWrong:{"Payments reduce principal quickly":"Principal isn't reduced during the IO period.","The loan is fully amortized":"IO loans are not amortizing during that period.","No interest accrues":"Interest is exactly what's being paid."}},
+{topic:"Mortgage Products",q:"A '2/1 buydown' temporarily:",options:["Increases the loan balance by 2%","Lowers the interest rate by 2% in year one and 1% in year two before reaching the note rate","Adds a 21-year term","Requires 21% down"],answer:1,explain:"A 2/1 buydown reduces the effective rate 2% below note in year one and 1% below in year two, then the full note rate applies from year three onward — often seller-funded.",whyWrong:{"Increases the loan balance by 2%":"It's a rate subsidy, not added principal.","Adds a 21-year term":"Nothing to do with term.","Requires 21% down":"Unrelated to down payment."}}
+];
+
+/* ============ FLASHCARDS ============ */
+const FLASHCARDS = [
+{topic:"SAFE Act & Licensing",term:"SAFE Act",def:"2008 federal law setting minimum standards for MLO licensing/registration and creating the NMLS to reduce fraud and protect consumers."},
+{topic:"SAFE Act & Licensing",term:"NMLS",def:"Nationwide Multistate Licensing System & Registry — the system of record for licensing and registering mortgage loan originators."},
+{topic:"SAFE Act & Licensing",term:"Pre-licensing education (20 hrs)",def:"Required 20 hours of NMLS-approved education: 3 hrs federal law, 3 hrs ethics, 2 hrs nontraditional products, 12 hrs electives."},
+{topic:"SAFE Act & Licensing",term:"Continuing education (8 hrs)",def:"Annual requirement: 3 hrs federal law, 2 hrs ethics, 2 hrs nontraditional products, 1 hr elective."},
+{topic:"SAFE Act & Licensing",term:"Unique Identifier",def:"The MLO's permanent NMLS ID number that must appear on applications and specified advertisements/solicitations."},
+{topic:"SAFE Act & Licensing",term:"Licensed vs. Registered MLO",def:"Licensed MLOs work for non-depository companies (must test/educate); registered MLOs work for federally regulated depositories (register in NMLS only)."},
+{topic:"TILA / Reg Z",term:"TILA / Regulation Z",def:"Truth in Lending Act, implemented by Reg Z; requires disclosure of credit costs (APR, finance charge) so consumers can compare loans."},
+{topic:"TILA / Reg Z",term:"APR",def:"Annual Percentage Rate — the total cost of credit as a yearly rate, including interest plus certain finance charges; usually higher than the note rate."},
+{topic:"TILA / Reg Z",term:"Finance Charge",def:"The dollar cost of credit: interest plus certain fees (points, origination). Excludes bona fide third-party fees the borrower can shop and government recording fees."},
+{topic:"TILA / Reg Z",term:"Right of Rescission",def:"3-business-day right to cancel certain loans secured by a principal dwelling (refinances/HELOCs). Does NOT apply to purchase-money loans."},
+{topic:"TILA / Reg Z",term:"Triggering Terms",def:"Specific ad terms (down payment amount, payment amount, number of payments, finance charge) that require additional Reg Z disclosures."},
+{topic:"TILA / Reg Z",term:"Ability-to-Repay (ATR)",def:"Reg Z rule requiring a reasonable, good-faith determination that the borrower can repay, based on income, assets, debts, and DTI."},
+{topic:"TILA / Reg Z",term:"Qualified Mortgage (QM)",def:"A loan meeting ATR safe-harbor criteria: no neg-am/interest-only/balloon (limited exceptions), term ≤30 yrs, points/fees capped."},
+{topic:"TILA / Reg Z",term:"HOEPA / High-Cost Loan",def:"TILA amendment triggering added protections when APR, points/fees, or prepayment penalties exceed set thresholds."},
+{topic:"TILA / Reg Z",term:"LO Compensation Rule",def:"Reg Z rule barring MLO pay based on loan terms (e.g., rate); prevents steering. Also bars dual compensation on the same transaction."},
+{topic:"RESPA / Reg X",term:"RESPA / Regulation X",def:"Real Estate Settlement Procedures Act; governs settlement process and prohibits kickbacks and unearned referral fees."},
+{topic:"RESPA / Reg X",term:"Section 8 (Anti-Kickback)",def:"Prohibits giving/accepting fees or anything of value for referrals of settlement-service business; payment must be for services performed."},
+{topic:"RESPA / Reg X",term:"Escrow Cushion Limit",def:"RESPA caps the impound cushion at ~2 months (1/6 of annual escrow disbursements)."},
+{topic:"RESPA / Reg X",term:"AfBA Disclosure",def:"Affiliated Business Arrangement disclosure required when a provider refers business to an affiliate it has an ownership interest in."},
+{topic:"RESPA / Reg X",term:"Servicing Transfer Notice",def:"Transferor must notify borrower ≥15 days before transfer; 60-day grace period protects against late fees during the switch."},
+{topic:"TRID Disclosures",term:"TRID",def:"TILA-RESPA Integrated Disclosure rule; combined old GFE/HUD-1/TIL into the Loan Estimate and Closing Disclosure."},
+{topic:"TRID Disclosures",term:"Loan Estimate (LE)",def:"Must be delivered within 3 business days of a complete application; consummation can't occur until 7 business days after delivery."},
+{topic:"TRID Disclosures",term:"Closing Disclosure (CD)",def:"Final terms/costs; borrower must receive it at least 3 business days before consummation."},
+{topic:"TRID Disclosures",term:"Six Items of 'Application'",def:"Name, income, SSN, property address, estimated value, loan amount — receipt of all six triggers the LE."},
+{topic:"TRID Disclosures",term:"Tolerance Buckets",def:"Zero tolerance (lender's own fees), 10% aggregate (shoppable services from list + recording), and unlimited (prepaids, hazard insurance)."},
+{topic:"TRID Disclosures",term:"CD Re-disclosure Triggers",def:"New 3-day wait if APR becomes inaccurate, loan product changes, or a prepayment penalty is added."},
+{topic:"ECOA & Fair Lending",term:"ECOA / Regulation B",def:"Equal Credit Opportunity Act; prohibits credit discrimination based on race, color, religion, national origin, sex, marital status, age, or public assistance."},
+{topic:"ECOA & Fair Lending",term:"Adverse Action Notice",def:"ECOA requires notifying applicants of denial reasons (or how to get them), generally within 30 days."},
+{topic:"ECOA & Fair Lending",term:"Fair Housing Act",def:"Bars housing discrimination based on race, color, religion, national origin, sex, disability, and familial status."},
+{topic:"ECOA & Fair Lending",term:"Redlining",def:"Illegally denying or pricing credit based on geographic area rather than the applicant's qualifications."},
+{topic:"ECOA & Fair Lending",term:"Steering",def:"Illegally guiding borrowers toward/away from loans or areas based on a prohibited factor rather than their needs."},
+{topic:"ECOA & Fair Lending",term:"HMDA / Reg C",def:"Home Mortgage Disclosure Act; requires reporting of mortgage application/loan data to detect discrimination and assess credit needs."},
+{topic:"Mortgage Products",term:"Fixed-Rate Mortgage",def:"Level payments and constant rate for the full term; fully amortizes by maturity."},
+{topic:"Mortgage Products",term:"ARM",def:"Adjustable-Rate Mortgage; rate = index + margin, adjusting periodically subject to periodic and lifetime caps."},
+{topic:"Mortgage Products",term:"Margin",def:"The lender's fixed markup added to a moving index to set an ARM's fully indexed rate."},
+{topic:"Mortgage Products",term:"Negative Amortization",def:"When payments are too low to cover interest, the shortfall is added to principal, growing the balance. Prohibited in QMs."},
+{topic:"Mortgage Products",term:"FHA Loan",def:"Lender-funded, FHA-insured loan with down payments as low as 3.5%; requires UFMIP + annual MIP."},
+{topic:"Mortgage Products",term:"VA Loan",def:"VA-guaranteed loan for eligible veterans; often no down payment and no monthly MI (funding fee may apply)."},
+{topic:"Mortgage Products",term:"PMI",def:"Private Mortgage Insurance on conventional loans with LTV over 80%; auto-terminates at 78% LTV under the HPA."},
+{topic:"Mortgage Products",term:"Conforming vs. Jumbo",def:"Conforming loans meet GSE guidelines and loan limits; jumbo loans exceed the conforming limit and have stricter terms."},
+{topic:"Mortgage Products",term:"HECM Reverse Mortgage",def:"FHA-insured reverse mortgage for borrowers 62+; converts equity to cash with no required monthly mortgage payment."},
+{topic:"Mortgage Products",term:"Discount Points",def:"Prepaid interest (1 point = 1% of loan) paid to buy down the note rate."},
+{topic:"Underwriting & Qualifying",term:"LTV",def:"Loan-to-Value = loan amount ÷ lesser of appraised value or price. Higher LTV = more risk, often PMI."},
+{topic:"Underwriting & Qualifying",term:"Front-End DTI",def:"Housing payment (PITI) ÷ gross monthly income."},
+{topic:"Underwriting & Qualifying",term:"Back-End DTI",def:"(Housing payment + all recurring debts) ÷ gross monthly income. Classic QM benchmark ≈ 43%."},
+{topic:"Underwriting & Qualifying",term:"The Four C's",def:"Credit, Capacity, Collateral, and Capital — the pillars of underwriting a loan."},
+{topic:"Underwriting & Qualifying",term:"Reserves",def:"Borrower's liquid assets remaining after closing, measured in months of PITI."},
+{topic:"Underwriting & Qualifying",term:"FICO Score",def:"Credit score ranging 300–850; higher = lower risk and better pricing."},
+{topic:"General Mortgage Concepts",term:"Promissory Note",def:"The borrower's written promise to repay the debt (amount, rate, term, payments)."},
+{topic:"General Mortgage Concepts",term:"Deed of Trust",def:"California security instrument with three parties: trustor (borrower), trustee, beneficiary (lender); allows non-judicial foreclosure."},
+{topic:"General Mortgage Concepts",term:"PITI",def:"Principal, Interest, Taxes, Insurance — the components of a total monthly housing payment."},
+{topic:"General Mortgage Concepts",term:"Acceleration Clause",def:"Lets the lender demand the full balance upon default — a prerequisite to foreclosure."},
+{topic:"General Mortgage Concepts",term:"Due-on-Sale Clause",def:"Lets the lender require full payoff when the property is sold or transferred."},
+{topic:"General Mortgage Concepts",term:"Subordination",def:"A lienholder agrees to a lower priority position, letting another lien take precedence."},
+{topic:"General Mortgage Concepts",term:"Lien Priority",def:"Generally 'first to record, first in right' — except property tax/assessment liens, which take priority."},
+{topic:"General Mortgage Concepts",term:"Secondary Market",def:"Where originated loans are bought/sold (Fannie, Freddie, Ginnie), giving lenders liquidity to make new loans."},
+{topic:"Ethics & Fraud",term:"Fraud for Property vs. Profit",def:"For property: borrower lies to get a home to live in. For profit: organized scheme to extract loan proceeds."},
+{topic:"Ethics & Fraud",term:"Straw Buyer",def:"Someone whose identity/credit is used to obtain a loan for a concealed true purchaser — mortgage fraud."},
+{topic:"Ethics & Fraud",term:"Occupancy Fraud",def:"Falsely claiming an investment property will be owner-occupied to get better loan terms."},
+{topic:"Ethics & Fraud",term:"Silent Second",def:"Concealing a second loan or seller carryback from the first lender to disguise the true down payment."},
+{topic:"Ethics & Fraud",term:"SAR",def:"Suspicious Activity Report filed with FinCEN when a lender detects possible fraud or money laundering."},
+{topic:"CA Law & DRE",term:"DRE",def:"California Department of Real Estate; licenses real estate agents/brokers and, with NMLS, the MLO endorsement."},
+{topic:"CA Law & DRE",term:"Notice of Default (NOD)",def:"First recorded step in a California non-judicial foreclosure; starts a ~90-day reinstatement period."},
+{topic:"CA Law & DRE",term:"Reconveyance",def:"Deed releasing the deed-of-trust lien back to the borrower once the loan is paid in full."},
+{topic:"CA Law & DRE",term:"Broker Usury Exemption",def:"Loans made or arranged by a licensed CA real estate broker are exempt from state usury interest limits."},
+{topic:"CA Law & DRE",term:"MLDS",def:"California Mortgage Loan Disclosure Statement; broker must disclose loan terms, costs, and compensation near application."},
+{topic:"CA Law & DRE",term:"Purchase-Money Anti-Deficiency",def:"CA bars deficiency judgments after foreclosure on a purchase-money loan for an owner-occupied 1–4 unit home."},
+{topic:"CA Law & DRE",term:"Trust Account",def:"Segregated account where a broker holds client funds; commingling with personal/business funds is prohibited."},
+{topic:"CA Law & DRE",term:"Homeowner Bill of Rights",def:"California law restricting 'dual tracking' — foreclosing while a complete loan-mod application is pending."}
+];
+
+/* ============ TIPS ============ */
+const TIPS = [
+{h:"Know the numbers cold",p:"The exam loves specific figures. Memorize: 20 hrs pre-licensing, 8 hrs annual CE, 75% passing score, 3-day rescission, 3-day CD rule, 7-day LE waiting period, ~43% back-end DTI, 80%/78% PMI thresholds, and 62 for HECM. Numbers are the easiest points to lock in."},
+{h:"Match each law to its regulation",p:"TILA→Reg Z, RESPA→Reg X, ECOA→Reg B, HMDA→Reg C. A quick mnemonic: 'Z' for the cost of credit (Zzz-the price), 'X' marks the settlement/closing, 'B' for Borrower equality, 'C' for Community/census data."},
+{h:"APR vs. note rate",p:"The note rate is just interest. APR bundles interest PLUS finance charges (points, origination) — so APR is almost always higher. If a question contrasts the two, the higher number that 'reflects total cost' is the APR."},
+{h:"Rescission is the classic trap",p:"The 3-day right of rescission applies to REFINANCES and HELOCs on your primary home — NOT to purchase loans, investment properties, or commercial loans. When you see 'purchase-money,' rescission does not apply."},
+{h:"Kickback questions = RESPA Section 8",p:"Any 'thing of value for a referral' with no service performed is a prohibited kickback. If someone did real work, payment is fine. This single rule answers a surprising number of ethics/RESPA questions."},
+{h:"Compensation can't depend on loan terms",p:"Under Reg Z, an MLO can be paid on loan amount or volume, but NEVER based on the interest rate or other terms — that's steering. Also remember: no dual compensation (can't be paid by both borrower and lender on the same deal)."},
+{h:"Use the process of elimination",p:"Most DRE/SAFE questions have one clearly wrong 'distractor,' one 'almost right,' and the answer. Eliminate the absolute words ('always,' 'never,' 'guaranteed') first — they're usually wrong unless the law is truly absolute."},
+{h:"Read for the 'EXCEPT' and 'NOT'",p:"Negative-phrasing questions flip the logic. Underline or mentally flag 'EXCEPT/NOT/LEAST' — a huge share of missed questions are just misreads, not knowledge gaps."},
+{h:"Protected classes: stack them",p:"ECOA has 7 (race, color, religion, national origin, sex, marital status, age + public assistance). Fair Housing ADDS disability and familial status. If a question mentions housing + children or disability, think Fair Housing Act."},
+{h:"California = deed of trust + non-judicial",p:"CA uses deeds of trust (trustor / trustee / beneficiary) and power-of-sale foreclosure. Sequence: default → Notice of Default → ~90-day reinstatement → Notice of Trustee's Sale → trustee's sale. Loan paid off = reconveyance."},
+{h:"First in time, first in right",p:"Lien priority follows recording order — with the big exception that property tax and special assessment liens jump to the front regardless of when they were recorded."},
+{h:"Underwriting: the Four C's",p:"Credit (willingness), Capacity (ability/DTI), Collateral (appraisal), Capital (reserves). If a question asks what an underwriter evaluates, map the fact to one of the C's."},
+{h:"Spot fraud by who benefits and who's deceived",p:"Straw buyer = hidden true purchaser. Silent second = hidden financing from the lender. Occupancy fraud = lying about living there. Equity skimming = draining value while the loan defaults. Identify the concealment and you've named the fraud."},
+{h:"Time management",p:"Don't burn minutes on one hard question. Flag it, move on, and return. Answer every question — there's no penalty for guessing, so never leave a blank."},
+{h:"Simulate the real test",p:"Use the Mock Test tab at full length (100 questions) with 'Feedback at end' to mimic exam conditions, then switch to 'Instant + Both explanations' to learn from misses. Aim to consistently clear 80%+ before test day."},
+{h:"Last 24 hours: flashcards only",p:"The night before, stop taking full tests and run the Flashcards tab on shuffle. Reviewing concept→definition pairs cements the high-yield vocabulary that dominates the exam."}
+];
+
+/* ============ APP LOGIC ============ */
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+const stats={answered:0,correct:0,tests:0,best:null,streak:0,byTopic:{}};
+const cfg={count:25,topic:'all',explain:'both',timing:'instant'};
+let quiz=null;
+
+/* topics */
+function topics(){return [...new Set(QUESTIONS.map(q=>q.topic))].sort();}
+
+function initSelectors(){
+  const tSel=$('#cfg-topic'), fSel=$('#flash-topic');
+  topics().forEach(t=>{
+    tSel.insertAdjacentHTML('beforeend',`<option value="${t}">${t}</option>`);
+    fSel.insertAdjacentHTML('beforeend',`<option value="${t}">${t}</option>`);
+  });
+  $('#bank-count').textContent=QUESTIONS.length+' questions in bank';
+}
+
+/* tabs */
+$$('#tabs .tab').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function showView(v){
+  $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v));
+  $$('.view').forEach(s=>s.classList.remove('active'));
+  const map={home:'view-home',quiz:'view-quiz',flash:'view-flash',tips:'view-tips',result:'view-result'};
+  $('#'+map[v]).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* config controls */
+$('#cfg-count').onchange=e=>cfg.count=+e.target.value;
+$('#cfg-topic').onchange=e=>cfg.topic=e.target.value;
+$$('#cfg-explain button').forEach(b=>b.onclick=()=>{$$('#cfg-explain button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cfg.explain=b.dataset.v;});
+$$('#cfg-timing button').forEach(b=>b.onclick=()=>{$$('#cfg-timing button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cfg.timing=b.dataset.v;});
+
+/* start quiz */
+$('#start-quiz').onclick=startQuiz;
+function startQuiz(){
+  let pool=cfg.topic==='all'?QUESTIONS:QUESTIONS.filter(q=>q.topic===cfg.topic);
+  pool=shuffle(pool).slice(0,Math.min(cfg.count,pool.length)).map(q=>{
+    const opts=shuffle(q.options.map((t,i)=>({t,correct:i===q.answer})));
+    return {...q,opts,answerIdx:opts.findIndex(o=>o.correct),picked:null};
+  });
+  quiz={qs:pool,i:0,correct:0};
+  showView('quiz');
+  renderQ();
+}
+
+function renderQ(){
+  const q=quiz.qs[quiz.i];
+  $('#q-index').textContent=`Q ${quiz.i+1} / ${quiz.qs.length}`;
+  $('#q-topic').textContent=q.topic;
+  $('#q-live').textContent=`Score ${quiz.correct} / ${quiz.i}`;
+  $('#q-progress').style.width=(quiz.i/quiz.qs.length*100)+'%';
+  $('#q-text').textContent=q.q;
+  const box=$('#q-options');box.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const el=document.createElement('div');
+    el.className='opt';
+    el.innerHTML=`<div class="k">${'ABCD'[i]}</div><div>${o.t}</div>`;
+    el.onclick=()=>pick(i,el);
+    box.appendChild(el);
+  });
+  $('#q-explain').innerHTML='';
+  $('#q-next').disabled=true;
+  $('#q-next').textContent=quiz.i===quiz.qs.length-1?'Finish':'Next';
+}
+
+function pick(i,el){
+  const q=quiz.qs[quiz.i];
+  if(q.picked!==null)return;
+  q.picked=i;
+  const correct=q.opts[i].correct;
+  if(correct){quiz.correct++;stats.streak++;}else{stats.streak=0;}
+  stats.answered++; if(correct)stats.correct++;
+  stats.byTopic[q.topic]=stats.byTopic[q.topic]||{a:0,c:0};
+  stats.byTopic[q.topic].a++; if(correct)stats.byTopic[q.topic].c++;
+  updateScoreboard();
+
+  const opts=$$('#q-options .opt');
+  opts.forEach((o,oi)=>{
+    o.classList.add('disabled');
+    if(q.opts[oi].correct)o.classList.add('correct');
+    else if(oi===i)o.classList.add('wrong');
+  });
+  $('#q-live').textContent=`Score ${quiz.correct} / ${quiz.i+1}`;
+
+  if(cfg.timing==='instant')showExplain(q,correct);
+  $('#q-next').disabled=false;
+}
+
+function showExplain(q,correct){
+  const show=cfg.explain==='both'||(correct&&cfg.explain==='right')||(!correct&&cfg.explain==='wrong');
+  if(!show){$('#q-explain').innerHTML='';return;}
+  const chosen=q.opts[q.picked];
+  const correctText=q.opts[q.answerIdx].t;
+  let html=`<div class="explain ${correct?'good':'bad'}">
+    <h4>${correct?'✓ Correct':'✗ Not quite'}</h4>
+    <div>${correct?'':`You chose: <b>${chosen.t}</b>. `}The correct answer is <b>${correctText}</b>.</div>
+    <div class="why">${q.explain}</div>`;
+  if(!correct&&q.whyWrong&&q.whyWrong[chosen.t]){
+    html+=`<div class="why"><b>Why your pick is wrong:</b> ${q.whyWrong[chosen.t]}</div>`;
+  }
+  html+=`</div>`;
+  $('#q-explain').innerHTML=html;
+}
+
+$('#q-next').onclick=()=>{
+  const q=quiz.qs[quiz.i];
+  if(q.picked===null)return;
+  if(quiz.i<quiz.qs.length-1){quiz.i++;renderQ();}
+  else finishQuiz();
+};
+$('#q-quit').onclick=()=>{if(confirm('Quit this test? Progress on the scoreboard is kept.'))showView('home');};
+
+function finishQuiz(){
+  stats.tests++;
+  const pct=Math.round(quiz.correct/quiz.qs.length*100);
+  if(stats.best===null||pct>stats.best)stats.best=pct;
+  updateScoreboard();
+  // per-topic breakdown for this test
+  const byT={};
+  quiz.qs.forEach(q=>{byT[q.topic]=byT[q.topic]||{a:0,c:0};byT[q.topic].a++;if(q.opts[q.picked]&&q.opts[q.picked].correct)byT[q.topic].c++;});
+  $('#r-score').textContent=pct+'%';
+  const pass=pct>=75;
+  $('#r-pass').textContent=pass?'PASS zone (≥75%)':'Below passing (need ≥75%)';
+  $('#r-pass').className='pass '+(pass?'yes':'no');
+  $('#r-line').textContent=`${quiz.correct} of ${quiz.qs.length} correct.`;
+  $('#r-bars').innerHTML=barHTML(byT);
+  buildReview();
+  showView('result');
+}
+
+function barHTML(byT){
+  return Object.keys(byT).sort().map(t=>{
+    const {a,c}=byT[t];const p=Math.round(c/a*100);
+    return `<div class="bar-row"><div class="nm">${t}</div><div class="bar-track"><i style="width:${p}%"></i></div><div>${c}/${a}</div></div>`;
+  }).join('');
+}
+
+function buildreview(){}
+function buildReview(){
+  const box=$('#r-review-list');box.innerHTML='';box.classList.add('hidden');
+  quiz.qs.forEach((q,n)=>{
+    const correct=q.opts[q.picked]&&q.opts[q.picked].correct;
+    const card=document.createElement('div');card.className='card';
+    let opts=q.opts.map((o,i)=>{
+      let cls='opt disabled';if(o.correct)cls+=' correct';else if(i===q.picked)cls+=' wrong';
+      return `<div class="${cls}"><div class="k">${'ABCD'[i]}</div><div>${o.t}</div></div>`;
+    }).join('');
+    card.innerHTML=`<div class="qmeta"><span class="chip">Q ${n+1}</span><span class="chip">${q.topic}</span>
+      <span class="chip">${correct?'✓ correct':'✗ missed'}</span></div>
+      <div class="qtext">${q.q}</div>${opts}
+      <div class="explain ${correct?'good':'bad'}"><div class="why">${q.explain}</div></div>`;
+    box.appendChild(card);
+  });
+}
+$('#r-review').onclick=()=>{$('#r-review-list').classList.toggle('hidden');};
+$('#r-again').onclick=()=>showView('home');
+$('#r-home').onclick=()=>showView('home');
+
+/* scoreboard */
+function updateScoreboard(){
+  $('#sb-answered').textContent=stats.answered;
+  $('#sb-correct').textContent=stats.correct;
+  $('#sb-acc').textContent=(stats.answered?Math.round(stats.correct/stats.answered*100):0)+'%';
+  $('#sb-tests').textContent=stats.tests;
+  $('#sb-best').textContent=stats.best===null?'—':stats.best+'%';
+  $('#sb-streak').textContent=stats.streak;
+  $('#sb-bars').innerHTML=Object.keys(stats.byTopic).length?barHTML(stats.byTopic):'<p class="muted small">Answer questions to see topic breakdown.</p>';
+}
+$('#reset-stats').onclick=()=>{
+  if(!confirm('Reset all session stats?'))return;
+  stats.answered=stats.correct=stats.tests=stats.streak=0;stats.best=null;stats.byTopic={};
+  updateScoreboard();
+};
+
+/* flashcards */
+let fc={list:[],i:0};
+function initFlash(){fc.list=FLASHCARDS.slice();renderFlash();}
+$('#flash-topic').onchange=e=>{
+  const t=e.target.value;
+  fc.list=t==='all'?FLASHCARDS.slice():FLASHCARDS.filter(c=>c.topic===t);
+  fc.i=0;renderFlash();
+};
+function renderFlash(){
+  if(!fc.list.length){$('#flash-term').textContent='No cards';return;}
+  const c=fc.list[fc.i];
+  $('#flash-card').classList.remove('flipped');
+  $('#flash-cat').textContent=c.topic;
+  $('#flash-term').textContent=c.term;
+  $('#flash-def').textContent=c.def;
+  $('#flash-idx').textContent=`${fc.i+1} / ${fc.list.length}`;
+}
+$('#flash-card').onclick=()=>$('#flash-card').classList.toggle('flipped');
+$('#flash-next').onclick=()=>{fc.i=(fc.i+1)%fc.list.length;renderFlash();};
+$('#flash-prev').onclick=()=>{fc.i=(fc.i-1+fc.list.length)%fc.list.length;renderFlash();};
+$('#flash-shuffle').onclick=()=>{fc.list=shuffle(fc.list);fc.i=0;renderFlash();};
+
+/* tips */
+function initTips(){
+  $('#tips-list').innerHTML=TIPS.map(t=>`<div class="tip"><h4>${t.h}</h4><p>${t.p}</p></div>`).join('');
+}
+
+/* boot */
+initSelectors();initFlash();initTips();updateScoreboard();
+</script>
+</body>
+</html>
